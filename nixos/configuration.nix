@@ -332,10 +332,14 @@ in {
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  # Graphical pinentry, so headless GPG operations (e.g. the meow-env
+  # user service decrypting env.asc at login) can ask for a passphrase.
+  # Noctalia's session launcher imports WAYLAND_DISPLAY into the user
+  # manager, which is what lets a user service reach the GUI.
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-gnome3;
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
