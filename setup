@@ -263,9 +263,9 @@ link "pantera/sessions.asc" "$XDG_DATA_HOME/meowgorithm/sessions.asc"
 link "pantera/scripts/meow-env" "$HOME/.bin/meow-env"
 link "pantera/scripts/install-superjoy" "$HOME/.bin/install-superjoy"
 
-# Export env.asc variables into the launchd session (GUI apps).
+# Export env.asc variables into the session environment (GUI apps).
+link "pantera/scripts/meow-env-session" "$HOME/.bin/meow-env-session"
 if [[ $os == "darwin" ]]; then
-    link "pantera/scripts/meow-env-launchd" "$HOME/.bin/meow-env-launchd"
     link "pantera/launchd/com.meowgorithm.meow-env.plist" "$HOME/Library/LaunchAgents/com.meowgorithm.meow-env.plist"
     if [[ "$OP" == "remove" ]]; then
         launchctl bootout "gui/$(id -u)/com.meowgorithm.meow-env" &>/dev/null || true
@@ -276,6 +276,21 @@ if [[ $os == "darwin" ]]; then
             printf "%s LaunchAgent meow-env refreshed\n" "$LINKED"
         else
             printf "%s LaunchAgent meow-env not loaded; it runs at next login\n" "$SKIP"
+        fi
+    fi
+else
+    link "pantera/systemd/meow-env.service" "$XDG_CONFIG_HOME/systemd/user/meow-env.service"
+    if command -v systemctl &>/dev/null && systemctl --user show-environment &>/dev/null; then
+        if [[ "$OP" == "remove" ]]; then
+            systemctl --user disable --now meow-env.service &>/dev/null || true
+        else
+            systemctl --user daemon-reload
+            systemctl --user enable meow-env.service &>/dev/null || true
+            if systemctl --user restart meow-env.service 2>/dev/null; then
+                printf "%s systemd meow-env service refreshed (env.asc variables reach the session)\n" "$LINKED"
+            else
+                printf "%s systemd meow-env service enabled; it runs at next login\n" "$SKIP"
+            fi
         fi
     fi
 fi
