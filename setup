@@ -262,6 +262,23 @@ fi
 link "pantera/sessions.asc" "$XDG_DATA_HOME/meowgorithm/sessions.asc"
 link "pantera/scripts/meow-env" "$HOME/.bin/meow-env"
 link "pantera/scripts/install-superjoy" "$HOME/.bin/install-superjoy"
+
+# Export env.asc variables into the launchd session (GUI apps).
+if [[ $os == "darwin" ]]; then
+    link "pantera/scripts/meow-env-launchd" "$HOME/.bin/meow-env-launchd"
+    link "pantera/launchd/com.meowgorithm.meow-env.plist" "$HOME/Library/LaunchAgents/com.meowgorithm.meow-env.plist"
+    if [[ "$OP" == "remove" ]]; then
+        launchctl bootout "gui/$(id -u)/com.meowgorithm.meow-env" &>/dev/null || true
+    elif command -v launchctl &>/dev/null; then
+        if launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.meowgorithm.meow-env.plist" 2>/dev/null; then
+            printf "%s LaunchAgent meow-env loaded (env.asc variables reach GUI apps)\n" "$LINKED"
+        elif launchctl kickstart -k "gui/$(id -u)/com.meowgorithm.meow-env" 2>/dev/null; then
+            printf "%s LaunchAgent meow-env refreshed\n" "$LINKED"
+        else
+            printf "%s LaunchAgent meow-env not loaded; it runs at next login\n" "$SKIP"
+        fi
+    fi
+fi
 link "fonts/update-charmform" "$HOME/.bin/update-charmform"
 
 # Scripts.
