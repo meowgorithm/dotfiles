@@ -327,6 +327,20 @@ in {
     };
   };
 
+  # Exports the GPG-encrypted environment from the dotfiles into the user
+  # session before the graphical session starts. Only the script is in the
+  # home directory; env.asc itself never enters the Nix store.
+  systemd.user.services.meow-env = {
+    description = "Export encrypted meow-env variables into the user session";
+    wantedBy = ["default.target"];
+    before = ["graphical-session.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "%h/.bin/meow-env-session";
+    };
+  };
+
   environment.sessionVariables.SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/ssh-agent.socket";
 
   # Some programs need SUID wrappers, can be configured further or are

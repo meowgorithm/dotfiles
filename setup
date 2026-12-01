@@ -279,19 +279,16 @@ if [[ $os == "darwin" ]]; then
         fi
     fi
 else
-    link "pantera/systemd/meow-env.service" "$XDG_CONFIG_HOME/systemd/user/meow-env.service"
-    if command -v systemctl &>/dev/null && systemctl --user show-environment &>/dev/null; then
-        if [[ "$OP" == "remove" ]]; then
-            systemctl --user disable --now meow-env.service &>/dev/null || true
-        else
-            systemctl --user daemon-reload
-            systemctl --user enable meow-env.service &>/dev/null || true
-            if systemctl --user restart meow-env.service 2>/dev/null; then
-                printf "%s systemd meow-env service refreshed (env.asc variables reach the session)\n" "$LINKED"
-            else
-                printf "%s systemd meow-env service enabled; it runs at next login\n" "$SKIP"
-            fi
-        fi
+    # The meow-env user unit is declared in nixos/configuration.nix; setup
+    # only links the script it runs. Remove the unit symlink an older setup
+    # linked, so it cannot shadow the Nix-managed unit.
+    old_unit="$XDG_CONFIG_HOME/systemd/user/meow-env.service"
+    if [[ "$OP" == "remove" ]] && command -v systemctl &>/dev/null; then
+        systemctl --user disable --now meow-env.service &>/dev/null || true
+    fi
+    if [[ -L $old_unit ]]; then
+        rm -f -- "$old_unit"
+        command -v systemctl &>/dev/null && systemctl --user daemon-reload &>/dev/null || true
     fi
 fi
 link "fonts/update-charmform" "$HOME/.bin/update-charmform"
