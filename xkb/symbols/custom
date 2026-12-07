@@ -1,0 +1,4 @@
+partial
+xkb_symbols "esc_grave" {
+    key <ESC> { [ grave, asciitilde ] };
+};

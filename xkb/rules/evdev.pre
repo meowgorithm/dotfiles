@@ -1,0 +1,2 @@
+! option = symbols
+  custom:esc_grave = +custom(esc_grave)
