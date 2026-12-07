@@ -5,9 +5,12 @@ usage() {
 	cat <<USAGE
 Usage: install-crush [method]
 
+With no method, an interactive chooser is shown (falls back to release
+when gum is missing or not running in a terminal).
+
 Methods:
-  main      Build from source on main (default)
-  release   Build from source, latest release
+  main      Build from source on main
+  release   Download binary, latest release (default: ~/.local/bin)
   numtide   Nix (numtide/nix-ai-tools)
   nixpkgs   Nixpkgs
   brew      Homebrew
@@ -33,6 +36,49 @@ brewLocation="charmbracelet/tap/crush"
 npmLocation="@charmland/crush"
 goModule="github.com/charmbracelet/crush"
 
+install_release() {
+	local install_dir="$HOME/.local/bin"
+	local repo="charmbracelet/crush"
+
+	local os arch
+	os="$(uname -s)"
+	arch="$(uname -m)"
+	case "$arch" in
+	x86_64) ;;
+	aarch64 | arm64) arch="arm64" ;;
+	*)
+		echo "Unsupported architecture: $arch" >&2
+		exit 1
+		;;
+	esac
+	case "$os" in
+	Darwin | Linux) ;;
+	*)
+		echo "Unsupported OS: $os" >&2
+		exit 1
+		;;
+	esac
+
+	local tag version asset
+	tag="$(gh release view --repo "$repo" --json tagName --jq .tagName)"
+	version="${tag#v}"
+	asset="crush_${version}_${os}_${arch}.tar.gz"
+
+	local tmp_dir
+	tmp_dir="$(mktemp -d)"
+	trap 'rm -rf "${tmp_dir:-}"' EXIT
+
+	echo "Downloading $asset from ${repo}@${tag}..."
+	gh release download "$tag" --repo "$repo" --pattern "$asset" --dir "$tmp_dir"
+	tar -xzf "$tmp_dir/$asset" -C "$tmp_dir" "crush_${version}_${os}_${arch}/crush"
+
+	mkdir -p "$install_dir"
+	install -m 755 "$tmp_dir/crush_${version}_${os}_${arch}/crush" "$install_dir/crush"
+
+	echo "Installed crush to $install_dir/crush"
+	"$install_dir/crush" --version || true
+}
+
 fedora_setup_repo() {
 	if ! grep -q '\[charm\]' /etc/yum.repos.d/charm.repo 2>/dev/null; then
 		echo "Adding Charm repo..."
@@ -46,7 +92,33 @@ gpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo
 	fi
 }
 
-method="${1:-main}"
+method="${1:-}"
+
+if [[ -z "$method" ]]; then
+	if [[ -t 0 && -t 1 ]] && command -v gum >/dev/null 2>&1; then
+		opts="$(
+			cat <<OPTIONS
+Build from source (main):main
+Download binary (latest release):release
+Nix (numtide/nix-ai-tools):numtide
+Nixpkgs:nixpkgs
+Homebrew:brew
+NPM:npm
+OPTIONS
+		)"
+		if [[ "$is_fedora" == true ]]; then
+			opts+=$'\n'"Fedora (dnf):fedora"
+		fi
+		method="$(
+			printf "%s" "$opts" |
+				gum choose \
+					--header="Install which Crush?" \
+					--label-delimiter=":"
+		)" || exit 1
+	else
+		method="release"
+	fi
+fi
 
 case "$method" in
 -h | --help | help)
@@ -79,7 +151,7 @@ main)
 	GOPROXY=direct go install -v "$goModule@main"
 	;;
 release)
-	go install -v "$goModule@latest"
+	install_release
 	;;
 numtide)
 	nix run github:numtide/nix-ai-tools#crush
