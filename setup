@@ -206,6 +206,7 @@ link "git/config" "$XDG_CONFIG_HOME/git/config"
 link "git/ignore" "$XDG_CONFIG_HOME/git/ignore"
 
 link "readline/inputrc" "$HOME/.inputrc"
+link "nixpkgs/config.nix" "$XDG_CONFIG_HOME/nixpkgs/config.nix"
 link "ssh/config" "$HOME/.ssh/config"
 link "rio/config.toml" "$XDG_CONFIG_HOME/rio/config.toml"
 link "crush" "$XDG_CONFIG_HOME/crush"
