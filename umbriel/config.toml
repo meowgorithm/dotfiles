@@ -582,6 +582,26 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+# Open chat apps on desktop 1 without stealing focus.
+[[window_rule]]
+match.app_id = "^[Ss]lack$"
+default_workspace = 1
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^discord$"
+default_workspace = 1
+default_focused = false
+
+# Open kitty and Grok Bot in a narrow scrolling column (the 1/3 preset).
+[[window_rule]]
+match.app_id = "^kitty$"
+default_scrolling_extent = 0.333
+
+[[window_rule]]
+match.app_id = "^grok-bot$"
+default_scrolling_extent = 0.333
+
 # Optional positional placement recipe. Output names follow the same rules as
 # [output.*]. `default_output` scopes the workspace lookup to that output, and
 # integer workspace selectors are 1-based positions.
