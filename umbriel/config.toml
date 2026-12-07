@@ -593,13 +593,17 @@ match.app_id = "^discord$"
 default_workspace = 1
 default_focused = false
 
-# Open kitty and Grok Bot in a narrow scrolling column (the 1/3 preset).
+# Open kitty and Grok Bot in a narrow scrolling column (the 1/3 preset), but
+# only on the 4K external monitors, not the Z13's built-in panel. The output
+# patterns are anchored so eDP-1 does not match DP-1.
 [[window_rule]]
 match.app_id = "^kitty$"
+match.output = ["^DP-1$", "^DP-3$"]
 default_scrolling_extent = 0.333
 
 [[window_rule]]
 match.app_id = "^grok-bot$"
+match.output = ["^DP-1$", "^DP-3$"]
 default_scrolling_extent = 0.333
 
 # Optional positional placement recipe. Output names follow the same rules as
