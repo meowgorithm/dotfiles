@@ -1,0 +1,11 @@
+id = "christian/dnd-toggle"
+name = "DND Toggle"
+version = "1.0.0"
+plugin_api = 52
+author = "christian"
+icon = "bell"
+description = "Toggle Do Not Disturb on and off"
+
+[[widget]]
+id = "toggle"
+entry = "widget.luau"
