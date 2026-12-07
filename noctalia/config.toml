@@ -19,7 +19,7 @@ path = "/home/christian/.config/noctalia/pepper.png"
 
 [bar.default]
 position = "left"
-end = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "theme_toggle", "control-center", "session"]
+end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "network", "bluetooth", "volume", "brightness", "battery", "theme_toggle", "control-center", "session"]
 
 [widget.theme_toggle]
 type = "custom_button"

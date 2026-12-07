@@ -1,0 +1,12 @@
+id = "christian/tailscale-toggle"
+name = "Tailscale Toggle"
+version = "1.0.0"
+plugin_api = 52
+author = "christian"
+icon = "grid-dots"
+description = "Toggle Tailscale on and off"
+dependencies = ["tailscale", "jq"]
+
+[[widget]]
+id = "toggle"
+entry = "widget.luau"
