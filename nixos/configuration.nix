@@ -145,6 +145,7 @@ in {
       alsa-utils
       bash
       brightnessctl
+      chatgpt
       clang
       curl
       delve
@@ -222,6 +223,7 @@ in {
       z-lua
 
       inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
     ++ (with pkgs.haskellPackages; [
       cabal-fmt
