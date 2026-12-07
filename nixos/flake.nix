@@ -82,6 +82,7 @@
           ./podman.nix
           ./zoom.nix
           ./rtx4090.nix
+          ./celeste.nix
           ./celeste-hardware-configuration.nix
         ];
       };
