@@ -208,7 +208,6 @@ in {
       swaybg
       taplo
       telegram-desktop
-      thunderbird
       tmux
       vim
       wget
