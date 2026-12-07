@@ -3,12 +3,58 @@ xkb_symbols "dashes" {
     include "us(basic)"
     name[Group1] = "English (US, AltGr symbols)";
 
-    key <AE02> { [ 2, at, trademark, trademark ] };
+    key <TLDE> { [ grave, asciitilde, dead_grave, grave ] };
+    key <AE01> { [ 1, exclam, exclamdown, U2044 ] };
+    key <AE02> { [ 2, at, trademark, EuroSign ] };
+    key <AE03> { [ 3, numbersign, sterling, U2039 ] };
+    key <AE04> { [ 4, dollar, cent, U203A ] };
+    key <AE05> { [ 5, percent, infinity, UFB01 ] };
+    key <AE06> { [ 6, asciicircum, section, UFB02 ] };
+    key <AE07> { [ 7, ampersand, paragraph, U2021 ] };
+    key <AE08> { [ 8, asterisk, U2022, degree ] };
+    key <AE09> { [ 9, parenleft, ordfeminine, periodcentered ] };
+    key <AE10> { [ 0, parenright, masculine, U201A ] };
     key <AE11> { [ minus, underscore, endash, emdash ] };
+    key <AE12> { [ equal, plus, notequal, plusminus ] };
+
+    key <AD01> { [ q, Q, oe, OE ] };
+    key <AD02> { [ w, W, U2211, U201E ] };
+    key <AD03> { [ e, E, dead_acute, acute ] };
+    key <AD04> { [ r, R, registered, U2030 ] };
     key <AD05> { [ t, T, registered, registered ] };
-    key <AC05> { [ g, G, copyright, copyright ] };
+    key <AD06> { [ y, Y, yen, Aacute ] };
+    key <AD07> { [ u, U, dead_diaeresis, diaeresis ] };
+    key <AD08> { [ i, I, dead_circumflex, U02C6 ] };
+    key <AD09> { [ o, O, oslash, Oslash ] };
+    key <AD10> { [ p, P, Greek_pi, U220F ] };
     key <AD11> { [ bracketleft, braceleft, leftdoublequotemark, rightdoublequotemark ] };
     key <AD12> { [ bracketright, braceright, leftsinglequotemark, rightsinglequotemark ] };
+    key <BKSL> { [ backslash, bar, guillemotleft, guillemotright ] };
+
+    key <AC01> { [ a, A, aring, Aring ] };
+    key <AC02> { [ s, S, ssharp, Iacute ] };
+    key <AC03> { [ d, D, partialderivative, Icircumflex ] };
+    key <AC04> { [ f, F, function, Idiaeresis ] };
+    key <AC05> { [ g, G, copyright, doubleacute ] };
+    key <AC06> { [ h, H, abovedot, Oacute ] };
+    key <AC07> { [ j, J, U2206, Ocircumflex ] };
+    key <AC08> { [ k, K, abovering, abovering ] };
+    key <AC09> { [ l, L, notsign, Ograve ] };
+    key <AC10> { [ semicolon, colon, ellipsis, Uacute ] };
+    key <AC11> { [ apostrophe, quotedbl, ae, AE ] };
+
+    key <AB01> { [ z, Z, Greek_OMEGA, cedilla ] };
+    key <AB02> { [ x, X, approxeq, ogonek ] };
+    key <AB03> { [ c, C, ccedilla, Ccedilla ] };
+    key <AB04> { [ v, V, radical, U25CA ] };
+    key <AB05> { [ b, B, integral, idotless ] };
+    key <AB06> { [ n, N, dead_tilde, tilde ] };
+    key <AB07> { [ m, M, mu, Acircumflex ] };
+    key <AB08> { [ comma, less, lessthanequal, macron ] };
+    key <AB09> { [ period, greater, greaterthanequal, breve ] };
+    key <AB10> { [ slash, question, division, questiondown ] };
+
+    key <SPCE> { [ space, space, nobreakspace, nobreakspace ] };
 
     include "level3(ralt_switch)"
 };
