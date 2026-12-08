@@ -645,6 +645,11 @@ match.app_id = "^grok-bot$"
 match.output = ["^DP-1$", "^DP-3$"]
 default_scrolling_extent = 0.333
 
+[[window_rule]]
+match.app_id = "^clear$"
+match.title = "^Frog$"
+default_scrolling_extent_px = 400
+
 # Optional positional placement recipe. Output names follow the same rules as
 # [output.*]. `default_output` scopes the workspace lookup to that output, and
 # integer workspace selectors are 1-based positions.
