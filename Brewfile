@@ -72,6 +72,8 @@ brew "gofumpt"
 brew "golangci-lint-langserver"
 brew "delve"
 
+cask "claude"
+cask "chatgpt"
 cask "ghostty"
 cask "kitty"
 
