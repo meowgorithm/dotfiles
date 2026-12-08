@@ -118,6 +118,10 @@ copy_to_clipboard = true
 custom_palette = "Charmtone"
 source = "custom"
 
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["luciole"]
+
 [hooks]
 theme_mode_changed = '''
 case "$NOCTALIA_THEME_MODE" in
@@ -135,11 +139,6 @@ post_hook = "bash '{{ config_dir }}/templates/firefox/apply.sh'"
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/firefox/userContent.css"
 output_path = "$XDG_CACHE_HOME/noctalia/firefox/userContent.css"
 post_hook = "bash '{{ config_dir }}/templates/firefox/apply.sh'"
-
-[theme.templates.user.thunar_gtk]
-input_path = "$XDG_CONFIG_HOME/noctalia/templates/thunar/gtk.css"
-output_path = "$XDG_CACHE_HOME/noctalia/thunar/gtk.css"
-post_hook = "bash '{{ config_dir }}/templates/thunar/apply.sh'"
 
 [theme.templates.user.umbriel_borders]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel/borders.toml.tpl"

@@ -25,6 +25,9 @@
       # No nixpkgs.follows: keeping the repo's own pin produces the same
       # store paths CI pushes to noctalia.cachix.org, so builds are cached.
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+    };
     grok-bot = {
       url = "github:jordangarrison/grok-bot-flake";
       inputs.nixpkgs.follows = "nixpkgs";

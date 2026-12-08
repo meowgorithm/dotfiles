@@ -120,6 +120,7 @@ in {
     inputs.noctalia.nixosModules.default
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
   # Binary cache for the noctalia flake input. Umbriel has no cache and
@@ -161,6 +162,9 @@ in {
 
   services.tuned.enable = true;
   services.upower.enable = true;
+  services.gvfs.enable = true;
+
+  programs.luciole.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -347,10 +351,7 @@ in {
       vim
       wget
       wl-clipboard
-      thunar
-      thunar-volman
       tree-sitter
-      tumbler
       voxtype-vulkan
       xz
       yaml-language-server
