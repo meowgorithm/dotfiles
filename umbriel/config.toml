@@ -593,6 +593,12 @@ match.app_id = "^discord$"
 default_workspace = 1
 default_focused = false
 
+# Open the Gmail app window on desktop 1. Chrome on Wayland derives the app id
+# from the --app URL (gmail.sh), not from --class.
+[[window_rule]]
+match.app_id = "^chrome-mail[.]google[.]com__-Default$"
+default_workspace = 1
+
 # Open kitty and Grok Bot in a narrow scrolling column (the 1/3 preset), but
 # only on the 4K external monitors, not the Z13's built-in panel. The output
 # patterns are anchored so eDP-1 does not match DP-1.
