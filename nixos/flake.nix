@@ -51,6 +51,7 @@
         modules = [
           ./configuration.nix
           ./discord.nix
+          ./figma.nix
           ./podman.nix
           ./zoom.nix
           ./gz302ea.nix
@@ -67,6 +68,7 @@
         modules = [
           ./configuration.nix
           ./discord.nix
+          ./figma.nix
           ./podman.nix
           ./zoom.nix
           ./rtx3090.nix
@@ -83,6 +85,7 @@
         modules = [
           ./configuration.nix
           ./discord.nix
+          ./figma.nix
           ./podman.nix
           ./zoom.nix
           ./rtx4090.nix
