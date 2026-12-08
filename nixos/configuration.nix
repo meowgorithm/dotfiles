@@ -288,6 +288,7 @@ in {
       shfmt
       signal-desktop
       slack
+      spotify
       stylua
       sqlc
       svgo

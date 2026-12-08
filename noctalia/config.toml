@@ -21,7 +21,7 @@ path = "/home/christian/.config/noctalia/pepper.png"
 position = "bottom"
 thickness = 38
 start = ["launcher", "wallpaper", "workspaces", "cpu", "gpu", "ram", "network", "network_rx", "network_tx"]
-end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+end = ["media", "christian/media-idle:icon", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
 
 [widget.cpu]
 visualization = "none"
@@ -53,7 +53,7 @@ network_speed_compact = true
 
 [widget.media]
 hide_when_no_media = true
-hide_when_idle = true
+hide_when_idle = false
 
 [widget.tray]
 hidden = ["chrome"]

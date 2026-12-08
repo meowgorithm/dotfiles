@@ -1,0 +1,14 @@
+id = "christian/media-idle"
+name = "Idle Media Icon"
+version = "1.0.0"
+plugin_api = 51
+author = "christian"
+icon = "music-off"
+description = "Show a media icon without a label when there is no active player"
+
+[[widget]]
+id = "icon"
+entry = "widget.luau"
+
+[widget.actions]
+left = "panel-toggle control-center media"
