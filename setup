@@ -185,9 +185,14 @@ if [[ $OP == "update" ]]; then
         bash "./scripts/install-nix"
     fi
 
-    # Install/upgrade nix-profile packages
+    # Install/upgrade nix-profile packages. An empty profile (fresh machine,
+    # or Nix newly installed) has nothing to upgrade, so install first.
     echo "Updating nix-profile packages..."
-    nix profile upgrade --all || nix profile add ./nix-profile
+    if nix profile list 2>/dev/null | grep -q .; then
+        nix profile upgrade --all || nix profile install ./nix-profile
+    else
+        nix profile install ./nix-profile
+    fi
 fi
 
 # Bash.
@@ -252,6 +257,29 @@ nixos)
     link "noctalia" "$XDG_CONFIG_HOME/noctalia"
     link "umbriel/config.toml" "$XDG_CONFIG_HOME/umbriel/config.toml"
     link "xkb" "$XDG_CONFIG_HOME/xkb"
+
+    # Register the local plugins directory as a Noctalia plugin source and
+    # enable each plugin. Noctalia does not pick up plugins from the config
+    # dir on its own; it only loads sources registered via `plugins source`.
+    # Requires a running instance, so it is skipped when the shell is down.
+    if command -v noctalia &>/dev/null && pgrep -f "bin/noctalia" &>/dev/null; then
+        if [[ "$OP" == "remove" ]]; then
+            noctalia msg plugins source remove dotfiles &>/dev/null || true
+            printf "%s Noctalia plugins\n" "$UNLINKED"
+        else
+            noctalia msg plugins source add dotfiles path \
+                "$XDG_CONFIG_HOME/noctalia/plugins" &>/dev/null || true
+            for plugin_dir in "$SCRIPT_DIR"/noctalia/plugins/*/; do
+                [[ -f "$plugin_dir/plugin.toml" ]] || continue
+                plugin_id="$(sed -n 's/^id *= *"\(.*\)"/\1/p' "$plugin_dir/plugin.toml")"
+                [[ -n "$plugin_id" ]] || continue
+                noctalia msg plugins enable "$plugin_id" &>/dev/null || true
+            done
+            printf "%s Noctalia plugins\n" "$LINKED"
+        fi
+    else
+        printf "%s Noctalia not running; rerun setup after the shell starts\n" "$SKIP"
+    fi
     ;;
 esac
 
