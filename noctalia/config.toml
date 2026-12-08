@@ -57,6 +57,7 @@ hide_when_idle = false
 
 [widget.tray]
 hidden = ["chrome"]
+icon_type = "symbolic"
 
 [widget.microphone]
 type = "volume"

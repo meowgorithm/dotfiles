@@ -224,6 +224,7 @@ in {
   environment.systemPackages = with pkgs;
     [
       _1password-gui
+      (writeTextDir "share/icons/hicolor/scalable/apps/1password-symbolic.svg" (builtins.readFile ./1password-symbolic.svg))
       adwaita-icon-theme
       age
       air
