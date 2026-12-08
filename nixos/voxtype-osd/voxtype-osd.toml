@@ -1,0 +1,9 @@
+name = "charmtone"
+layout = "custom"
+qml_entry = "Pill.qml"
+
+[colors]
+background = "#2D2C36"
+foreground = "#ECEBF0"
+recording = "#ECEBF0"
+transcribing = "#ECEBF0"

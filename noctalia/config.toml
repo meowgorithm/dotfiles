@@ -19,7 +19,23 @@ path = "/home/christian/.config/noctalia/pepper.png"
 
 [bar.default]
 position = "left"
-end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "network", "bluetooth", "volume", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+thickness = 38
+end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "network", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+
+[widget.microphone]
+type = "volume"
+device = "input"
+show_label = false
+
+[widget.microphone.actions]
+left = "mic-mute"
+right = "panel-toggle control-center audio"
+
+[osd.kinds]
+volume_input = false
+
+[shell.privacy]
+mic_filter_regex = '^PipeWire ALSA \[\.?voxtype(-wrapped)?\]$'
 
 [widget.theme_toggle]
 type = "custom_button"

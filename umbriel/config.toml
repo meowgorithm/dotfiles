@@ -355,6 +355,9 @@ accel_profile = "custom 0.5 0 0.073 0.162 0.283 0.447 0.66 0.925 1.241 1.606 2.0
 "Mod+Return" = "spawn ~/.bin/kitty-here" # New kitty in the focused terminal's directory
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = "window-close"
+"Mod+D" = { action = "spawn /run/current-system/sw/bin/voxtype --config /etc/voxtype/config.toml record start", release = "spawn /run/current-system/sw/bin/voxtype --config /etc/voxtype/config.toml record stop", repeat = false }
+"Mod+Ctrl+D" = { action = "spawn /run/current-system/sw/bin/voxtype --config /etc/voxtype/config.toml record start --clipboard", release = "spawn /run/current-system/sw/bin/voxtype --config /etc/voxtype/config.toml record stop", repeat = false }
+"Mod+BackSpace" = { action = "spawn /run/current-system/sw/bin/voxtype --config /etc/voxtype/config.toml record cancel", repeat = false }
 
 # Focus navigation. In overview, Mod+Up/Down retain normal layout focus, so they
 # traverse stacks in the default horizontal layout. Bare Up/Down move between
@@ -492,7 +495,6 @@ accel_profile = "custom 0.5 0 0.073 0.162 0.283 0.447 0.66 0.925 1.241 1.606 2.0
 # "Mod+Alt+R" = "window-cycle-secondary-extent"
 # "Mod+Alt+Shift+R" = "window-cycle-secondary-extent-back"
 # "Mod+Grave" = "window-focus-last"
-# "Mod+BackSpace" = "window-consume-or-expel-left"
 # "Mod+C" = "column-center"
 # "Mod+Shift+C" = "window-center"
 # "Mod+Ctrl+T" = "workspace-set-layout toggle"

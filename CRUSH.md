@@ -135,6 +135,10 @@ Common bash functions available in `bash/bash_funcs`:
 - **macOS**: Native desktop with Kitty/Ghostty terminals
 - **Linux (NixOS)**: Umbriel compositor + Noctalia shell
 
+Umbriel configuration can be checked with `umbriel config validate -c umbriel/config.toml`.
+Use Charmtone for desktop UI colors, including the Voxtype overlay.
+See the README's local dictation section for Voxtype controls and diagnostics.
+
 ## Important Notes
 
 ### Workflow
