@@ -25,16 +25,21 @@ end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggl
 
 [widget.cpu]
 visualization = "none"
+custom_image = "~/.config/noctalia/cpu.svg"
+custom_image_colorize = true
 
 [widget.gpu]
 type = "sysmon"
 stat = "gpu_usage"
-glyph = "bolt"
 visualization = "none"
+custom_image = "~/.config/noctalia/gpu.svg"
+custom_image_colorize = true
 
 [widget.ram]
 stat = "ram_pct"
 visualization = "none"
+custom_image = "~/.config/noctalia/ram.svg"
+custom_image_colorize = true
 
 [widget.network_rx]
 glyph = "arrow-down"
@@ -45,6 +50,10 @@ network_speed_compact = true
 glyph = "arrow-up"
 visualization = "none"
 network_speed_compact = true
+
+[widget.media]
+hide_when_no_media = true
+hide_when_idle = true
 
 [widget.tray]
 hidden = ["chrome"]
