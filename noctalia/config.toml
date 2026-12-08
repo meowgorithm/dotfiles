@@ -114,10 +114,13 @@ copy_to_clipboard = true
 custom_palette = "Charmtone"
 source = "custom"
 
-[theme.templates.user.wallpaper_mode]
-input_path = "$XDG_CONFIG_HOME/noctalia/templates/firefox/userChrome.css"
-output_path = "$XDG_CACHE_HOME/noctalia/wallpaper-mode.css"
-post_hook = "if [ '{{ mode }}' = light ]; then wallpaper='color:#F7F6FB'; else wallpaper=\"$XDG_CONFIG_HOME/noctalia/pepper.png\"; fi; if [ \"$(noctalia msg wallpaper-get)\" != \"$wallpaper\" ]; then noctalia msg wallpaper-set \"$wallpaper\"; fi"
+[hooks]
+theme_mode_changed = '''
+case "$NOCTALIA_THEME_MODE" in
+light) noctalia msg wallpaper-set 'color:#F7F6FB' ;;
+dark) noctalia msg wallpaper-set "${XDG_CONFIG_HOME:-$HOME/.config}/noctalia/pepper.png" ;;
+esac
+'''
 
 [theme.templates.user.firefox_chrome]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/firefox/userChrome.css"
