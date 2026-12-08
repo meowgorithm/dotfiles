@@ -63,10 +63,10 @@ y values by new_scale/1.6 to keep the same physical feel.
 - `natural_scroll = true`, `scroll_method = "two_finger"`.
 - libinput two-finger scroll is unaccelerated raw device units (~31 px/mm
   here); the custom pointer curve does not touch it (libinput keeps scroll on
-  a flat fallback function). `scroll_factor = 0.5` in `[input.touchpad]`
-  halves it to ~16 px/mm, between macOS tracking (~6 px/mm) and the raw
-  default. Lower toward 0.3 for closer macOS parity, raise toward 1.0 for
-  faster scrolling. Per-axis: `scroll_factor = { horizontal = x, vertical = y }`.
+  a flat fallback function). `scroll_factor = 0.1` in `[input.touchpad]`
+  scales application scroll events to ~3 px/mm. Raise toward 1.0 for faster
+  scrolling. Per-axis: `scroll_factor = { horizontal = x, vertical = y }`.
+  Verify the live setting with `umbriel config get input.touchpad.scroll_factor`.
 - Momentum/kinetic scrolling is the application toolkit's job (libinput only
   reports the finger source). GTK/Qt/Firefox decide per widget; Umbriel adds
   none, so there is no double momentum. Where apps lack it, scrolls stop at

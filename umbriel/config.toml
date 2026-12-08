@@ -234,7 +234,7 @@ tap = true                                      # Tap-to-click
 natural_scroll = true                           # Content moves with fingers, like macOS
 # accel_profile = "adaptive"                    # flat, adaptive, or custom <step> <points...>
 # sensitivity = 0.5                             # Pointer speed, -1.0 to 1.0 (ignored by custom profiles)
-scroll_factor = 0.5                             # Two-finger scroll multiplier, 0.1-10.0; libinput scroll is unaccelerated raw device units (~31/mm on the Z13 pad), 0.5 approximates macOS tracking without momentum
+scroll_factor = 0.1                             # Two-finger scroll multiplier, 0.1-10.0; libinput scroll is unaccelerated raw device units (~31/mm on the Z13 pad)
 disable_while_typing = true                     # Ignore touchpad input while typing
 # disable_on_external_mouse = true              # Native sessions only
 click_method = "clickfinger"                    # 1 finger = left, 2 = right, 3 = middle
