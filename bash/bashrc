@@ -58,8 +58,8 @@ fi
 case "$os" in
 nixos)
     alias ls='ls --color=auto'
-    alias update="cd \"$HOME/.dotfiles/nixos\"; nix flake update; cd -"
-    alias switch="sudo nixos-rebuild switch -L --flake $HOME/.dotfiles/nixos#$HOSTNAME"
+    alias update='cd "$HOME/.dotfiles/nixos"; nix flake update; cd -'
+    alias switch='sudo nixos-rebuild switch -L --flake "$HOME/.dotfiles/nixos#$HOSTNAME"'
     alias zzz="sudo systemctl suspend"
 
     export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
@@ -143,7 +143,8 @@ function prompt_func() {
 
 PROMPT_COMMAND=prompt_func
 
-export GPG_TTY=$(tty)
+GPG_TTY=$(tty)
+export GPG_TTY
 
 alias nb='nix build -L'
 alias nr='nix run -L -j"$(num_cores)"'
