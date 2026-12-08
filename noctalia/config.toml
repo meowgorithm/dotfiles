@@ -22,6 +22,9 @@ position = "left"
 thickness = 38
 end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "network", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
 
+[widget.tray]
+hidden = ["chrome"]
+
 [widget.microphone]
 type = "volume"
 device = "input"

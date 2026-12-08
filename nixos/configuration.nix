@@ -214,6 +214,10 @@ in {
   ];
 
   programs.firefox.enable = true;
+  programs.google-chrome = {
+    enable = true;
+    policies.BackgroundModeEnabled = false;
+  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -250,7 +254,6 @@ in {
       gofumpt
       golangci-lint
       golangci-lint-langserver
-      google-chrome
       google-cloud-sdk
       gopls
       go-task

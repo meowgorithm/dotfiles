@@ -136,6 +136,10 @@ Common bash functions available in `bash/bash_funcs`:
 - **Linux (NixOS)**: Umbriel compositor + Noctalia shell
 
 Umbriel configuration can be checked with `umbriel config validate -c umbriel/config.toml`.
+Validate Noctalia with `noctalia config validate noctalia/config.toml` and apply
+changes to the running shell with `noctalia msg config-reload`.
+The tray filter matches Chrome by process name because the ChatGPT app shares
+its `chrome_status_icon_1` tray ID.
 Use Charmtone for desktop UI colors, including the Voxtype overlay.
 See the README's local dictation section for Voxtype controls and diagnostics.
 
