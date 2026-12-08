@@ -71,6 +71,9 @@ right = "panel-toggle control-center audio"
 [osd.kinds]
 volume_input = false
 
+[shell]
+polkit_agent = true
+
 [shell.privacy]
 mic_filter_regex = '^PipeWire ALSA \[\.?voxtype(-wrapped)?\]$'
 
