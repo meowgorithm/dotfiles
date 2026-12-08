@@ -26,7 +26,7 @@
 files = []                                      # Example: ["appearance.toml", "outputs.toml"]
 
 [include.optional]
-files = []                                      # Example: ["~/.config/umbriel/noctalia.toml"]
+files = ["~/.config/umbriel/borders.toml"]
 
 # ─────────────────────────────── General ────────────────────────────────────
 # Configure startup commands, session behavior, environment variables, and
@@ -167,7 +167,7 @@ empty_above = false                             # Keep one empty workspace above
 shadow = "#0000004D"                            # Window shadow
 
 [colors.border]
-focused = "#6B50FFFF"                           # Focused window border
+# focused = "#6B50FFFF"                         # Focused window border
 # unfocused = "#292933FF"                       # Unfocused window border
 # scratchpad_focused = "#E5C07BFF"              # Focused scratchpad border
 # scratchpad_unfocused = "#5C4A2AFF"            # Unfocused scratchpad border
