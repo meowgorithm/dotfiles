@@ -138,6 +138,12 @@ Common bash functions available in `bash/bash_funcs`:
 Umbriel configuration can be checked with `umbriel config validate -c umbriel/config.toml`.
 Validate Noctalia with `noctalia config validate noctalia/config.toml` and apply
 changes to the running shell with `noctalia msg config-reload`.
+Noctalia does not load plugins from the config dir on its own: `./setup link`
+registers `noctalia/plugins` as the `dotfiles` plugin source and enables every
+plugin. It needs a running shell, so rerun it after pulling new plugins on a
+machine. Inspect state with `noctalia msg plugins list` and enable individual
+plugins with `noctalia msg plugins enable <author/plugin>` (the plugin id from
+the top of `plugin.toml`, not the widget id).
 The tray filter matches Chrome by process name because the ChatGPT app shares
 its `chrome_status_icon_1` tray ID.
 Use Charmtone for desktop UI colors, including the Voxtype overlay.

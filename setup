@@ -271,7 +271,7 @@ nixos)
                 "$XDG_CONFIG_HOME/noctalia/plugins" &>/dev/null || true
             for plugin_dir in "$SCRIPT_DIR"/noctalia/plugins/*/; do
                 [[ -f "$plugin_dir/plugin.toml" ]] || continue
-                plugin_id="$(sed -n 's/^id *= *"\(.*\)"/\1/p' "$plugin_dir/plugin.toml")"
+                plugin_id="$(sed -n '/^\[/q; s/^id *= *"\(.*\)"/\1/p' "$plugin_dir/plugin.toml")"
                 [[ -n "$plugin_id" ]] || continue
                 noctalia msg plugins enable "$plugin_id" &>/dev/null || true
             done
