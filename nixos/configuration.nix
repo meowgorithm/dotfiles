@@ -160,6 +160,8 @@ in {
   # ZSA keyboards (Moonlander, Voyager, etc.): udev rules for flashing.
   hardware.keyboard.zsa.enable = true;
 
+  hardware.opentabletdriver.enable = true;
+
   services.tuned.enable = true;
   services.upower.enable = true;
   services.gvfs.enable = true;
