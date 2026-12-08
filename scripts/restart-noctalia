@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Restart the Noctalia shell to unstick idle lock and display power-off.
+#
+# When Noctalia starts while a previous instance still owns the D-Bus names,
+# its screensaver subsystem can fail to initialize and never retry. The idle
+# daemon then logs "suppressed (screensaver inhibit locks=1)" on every
+# timeout and never locks or turns displays off until the shell restarts.
+#
+# Linux only. Usage: restart-noctalia
+
+if [[ $(uname -s) != "Linux" ]]; then
+	echo "error: restart-noctalia only runs on Linux" >&2
+	exit 1
+fi
+
+if ! command -v systemctl &>/dev/null; then
+	echo "error: systemctl not found" >&2
+	exit 1
+fi
+
+systemctl --user restart noctalia.service
