@@ -18,9 +18,33 @@ path = "/home/christian/.config/noctalia/pepper.png"
 path = "/home/christian/.config/noctalia/pepper.png"
 
 [bar.default]
-position = "left"
+position = "bottom"
 thickness = 38
-end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "network", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+start = ["launcher", "wallpaper", "workspaces", "cpu", "gpu", "ram", "network", "network_rx", "network_tx"]
+end = ["media", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+
+[widget.cpu]
+visualization = "none"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_usage"
+glyph = "bolt"
+visualization = "none"
+
+[widget.ram]
+stat = "ram_pct"
+visualization = "none"
+
+[widget.network_rx]
+glyph = "arrow-down"
+visualization = "none"
+network_speed_compact = true
+
+[widget.network_tx]
+glyph = "arrow-up"
+visualization = "none"
+network_speed_compact = true
 
 [widget.tray]
 hidden = ["chrome"]
