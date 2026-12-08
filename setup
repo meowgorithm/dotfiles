@@ -355,6 +355,7 @@ darwin) ;;
     scripts+=("screen-record")
     scripts+=("kitty-here")
     scripts+=("umbriel-focus-follows-mouse")
+    scripts+=("touchpad-profile")
     ;;
 esac
 for script in "${scripts[@]}"; do

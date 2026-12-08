@@ -233,12 +233,22 @@ track_layout = "global"                         # global, or window to remember 
 tap = true                                      # Tap-to-click
 natural_scroll = true                           # Content moves with fingers, like macOS
 # accel_profile = "adaptive"                    # flat, adaptive, or custom <step> <points...>
-# sensitivity = 0.5                             # Pointer speed, -1.0 to 1.0
-# scroll_factor = 1.5                           # Two-finger scroll multiplier, 0.1-10.0
-# scroll_factor = { horizontal = 2.0, vertical = 1.5 }   # or per axis instead of the line above, 0.1-10.0
+# sensitivity = 0.5                             # Pointer speed, -1.0 to 1.0 (ignored by custom profiles)
+scroll_factor = 0.5                             # Two-finger scroll multiplier, 0.1-10.0; libinput scroll is unaccelerated raw device units (~31/mm on the Z13 pad), 0.5 approximates macOS tracking without momentum
 disable_while_typing = true                     # Ignore touchpad input while typing
 # disable_on_external_mouse = true              # Native sessions only
 click_method = "clickfinger"                    # 1 finger = left, 2 = right, 3 = middle
+
+# macOS-style three-finger gestures: horizontal switches workspaces, up opens
+# the workspace overview, down the spread overview (App Expose equivalent).
+# Four-finger defaults are kept (up overview, down spread). Pinch and hold are
+# always forwarded to applications; two-finger swipes scroll, which apps that
+# support it turn into back/forward navigation.
+[input.touchpad.gestures.three_finger]
+up = "overview"
+down = "overview_spread"
+left = "workspaces"
+right = "workspaces"
 
 [input.mouse]
 # natural_scroll = false                        # Omit to preserve the libinput default
@@ -295,6 +305,24 @@ follows_mouse = "sloppy"                      # "off", "sloppy", or "always"; fo
 # sensitivity = 0.0
 # scroll_button = "MouseBack"
 # scroll_button_lock = false
+
+# Built-in ASUS ROG Flow Z13 (GZ302EA) detachable touchpad. USB HID precision
+# touchpad (0b05:1a30, hid-multitouch), ~125x70mm at ~31.4 units/mm, clickpad.
+# Scoped per-device so external mice and other touchpads keep their defaults.
+# The pointer curve is switchable: run `touchpad-profile mac|precision|fast`
+# (curves live in umbriel/touchpad-profiles/). drag_lock "timeout" keeps a
+# tap-and-drag alive briefly after lifting so drags do not drop accidentally.
+[[input.device]]
+name = "ASUSTeK Computer Inc. GZ302EA-Keyboard Touchpad"
+tap = true
+tap_and_drag = true
+drag_lock = "timeout"
+natural_scroll = true
+scroll_method = "two_finger"
+click_method = "clickfinger"
+tap_button_map = "left_right_middle"
+disable_while_typing = true
+accel_profile = "custom 0.5 0 0.073 0.162 0.283 0.447 0.66 0.925 1.241 1.606 2.013 2.458 2.935 3.437 3.96 4.499 5.052 5.613 6.182 6.757 7.334 7.914 8.496 9.078 9.659 10.241 10.821 11.4 11.978 12.555 13.13 13.703 14.275 14.846 15.415 15.982 16.548 17.112 17.676 18.237 18.798 19.357 19.915 20.472 21.028 21.583 22.136 22.689 23.241 23.792"
 
 # ────────────────────────────── Scratchpads ─────────────────────────────────
 # With no entries below, Umbriel creates one implicit scratchpad named

@@ -11,7 +11,9 @@
 
   # Mark the ASUS ROG Flow Z13 (GZ302EA) detachable touchpad as internal
   # so libinput enables disable-while-typing. The touchpad connects over
-  # USB and would otherwise be treated as external.
+  # USB and would otherwise be treated as external. Pointer, scroll, and
+  # gesture tuning lives in the dotfiles umbriel config (see
+  # umbriel/touchpad-profiles/README.md).
   services.udev.extraHwdb = ''
     touchpad:usb:v0b05p1a30:*
      ID_INPUT_TOUCHPAD_INTEGRATION=internal

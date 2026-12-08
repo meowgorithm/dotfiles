@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Switch the Z13 touchpad pointer acceleration profile in Umbriel.
+#
+# Profiles live in umbriel/touchpad-profiles/ next to this script's repository
+# checkout. The chosen curve replaces the `accel_profile` line of the
+# [[input.device]] block in the Umbriel config, then the compositor reloads.
+# The config is usually a symlink into a dotfiles repository, so resolve it
+# first: an in-place edit on the link would replace the link with a regular
+# file.
+#
+# Usage: touchpad-profile [mac|precision|fast]   (no argument shows the status)
+
+script=$(readlink -f -- "$0")
+profiles_dir="$(dirname -- "$script")/../umbriel/touchpad-profiles"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/config.toml"
+
+if [[ ! -f $config ]]; then
+	echo "error: $config not found" >&2
+	exit 1
+fi
+target=$(readlink -f -- "$config")
+
+current_line() {
+	sed -n 's/^\(accel_profile = .*\)$/\1/p' "$target" | head -n 1
+}
+
+active_profile() {
+	local current name
+	current=$(current_line)
+	for name in mac precision fast; do
+		if [[ $current == "$(sed -n '/^accel_profile = /p' "$profiles_dir/$name.toml")" ]]; then
+			echo "$name"
+			return 0
+		fi
+	done
+	echo "custom"
+}
+
+if [[ $# -eq 0 ]]; then
+	echo "active: $(active_profile)"
+	echo "available: mac precision fast"
+	exit 0
+fi
+
+profile=$1
+profile_file="$profiles_dir/$profile.toml"
+if [[ ! -f $profile_file ]]; then
+	echo "error: unknown profile '$profile' (expected mac, precision, or fast)" >&2
+	exit 1
+fi
+
+new_line=$(sed -n '/^accel_profile = /p' "$profile_file")
+if [[ -z $new_line ]]; then
+	echo "error: no accel_profile line in $profile_file" >&2
+	exit 1
+fi
+if [[ -z $(current_line) ]]; then
+	echo "error: no accel_profile line in $target" >&2
+	exit 1
+fi
+
+# Replace only the device block's accel_profile line; comments stay untouched.
+sed -i "s|^accel_profile = .*|$new_line|" "$target"
+
+umbriel msg config-reload
+
+# A missing shell must not fail a switch that already applied.
+if command -v noctalia >/dev/null; then
+	noctalia msg notification-show "Umbriel" "Touchpad profile: $profile" || true
+fi

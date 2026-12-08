@@ -1,0 +1,8 @@
+# Mac profile (default): macOS-inspired pointer acceleration for the Z13 pad.
+# Strong deceleration below ~50 mm/s for precise targeting, smooth concave-up
+# rise through normal speeds, gentle saturation above ~600 mm/s so one fast
+# swipe crosses the 1600px logical display. Shape approximates published
+# macOS measurements; it is not Apple's algorithm.
+# x = finger speed in device units/ms (pad is ~31.4 units/mm), y = pointer
+# speed in logical px/ms. Applied by scripts/touchpad-profile.
+accel_profile = "custom 0.5 0 0.073 0.162 0.283 0.447 0.66 0.925 1.241 1.606 2.013 2.458 2.935 3.437 3.96 4.499 5.052 5.613 6.182 6.757 7.334 7.914 8.496 9.078 9.659 10.241 10.821 11.4 11.978 12.555 13.13 13.703 14.275 14.846 15.415 15.982 16.548 17.112 17.676 18.237 18.798 19.357 19.915 20.472 21.028 21.583 22.136 22.689 23.241 23.792"

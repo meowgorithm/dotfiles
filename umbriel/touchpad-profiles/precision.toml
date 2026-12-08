@@ -1,0 +1,6 @@
+# Precision profile: more control at low velocities, lower top speed.
+# Roughly half the Mac gain everywhere; a full-screen traversal takes about
+# one and a half swipes. Use for pixel-level work (CAD, image editing).
+# x = finger speed in device units/ms (pad is ~31.4 units/mm), y = pointer
+# speed in logical px/ms. Applied by scripts/touchpad-profile.
+accel_profile = "custom 0.5 0 0.041 0.091 0.156 0.242 0.355 0.497 0.668 0.869 1.099 1.354 1.633 1.932 2.249 2.581 2.925 3.28 3.643 4.013 4.388 4.768 5.151 5.536 5.922 6.31 6.699 7.087 7.476 7.864 8.252 8.64 9.027 9.413 9.798 10.183 10.566 10.949 11.331 11.712 12.092 12.471 12.85 13.227 13.604 13.98 14.355 14.729 15.103 15.476"
