@@ -376,6 +376,7 @@ accel_profile = "custom 0.5 0 0.073 0.162 0.283 0.447 0.66 0.925 1.241 1.606 2.0
 
 # Overview
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
 # Screenshots (Noctalia)
 "Mod+S" = "spawn noctalia msg screenshot-region"
