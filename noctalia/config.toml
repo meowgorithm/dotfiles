@@ -72,6 +72,9 @@ right = "panel-toggle control-center audio"
 [osd.kinds]
 volume_input = false
 
+[brightness]
+enable_ddcutil = true
+
 [shell]
 polkit_agent = true
 

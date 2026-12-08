@@ -216,13 +216,13 @@ in {
   # User accounts.
   users.users.${mainUser} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "postgres" "plugdev"] ++ lib.optionals (hostname == "whitenoise") ["i2c"];
+    extraGroups = ["wheel" "postgres" "plugdev"] ++ lib.optionals (builtins.elem hostname ["whitenoise" "celeste"]) ["i2c"];
     packages = [];
   };
 
-  # DDC/CI for external monitor brightness control (whitenoise only).
-  boot.kernelModules = lib.optionals (hostname == "whitenoise") ["i2c-dev"];
-  hardware.i2c.enable = lib.mkIf (hostname == "whitenoise") true;
+  # DDC/CI for external monitor brightness control (whitenoise, celeste).
+  boot.kernelModules = lib.optionals (builtins.elem hostname ["whitenoise" "celeste"]) ["i2c-dev"];
+  hardware.i2c.enable = lib.mkIf (builtins.elem hostname ["whitenoise" "celeste"]) true;
 
   security.sudo.extraRules = [
     {
@@ -372,7 +372,7 @@ in {
       elm-review
       elm-test
     ])
-    ++ lib.optionals (hostname == "whitenoise") [
+    ++ lib.optionals (builtins.elem hostname ["whitenoise" "celeste"]) [
       ddcutil
     ];
 
