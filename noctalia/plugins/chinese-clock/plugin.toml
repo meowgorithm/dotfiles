@@ -1,0 +1,14 @@
+id = "christian/chinese-clock"
+name = "Chinese Clock"
+version = "1.0.0"
+plugin_api = 51
+author = "christian"
+icon = "clock"
+description = "Show the date in Chinese alongside the local time"
+
+[[widget]]
+id = "clock"
+entry = "widget.luau"
+
+[widget.actions]
+left = "panel-toggle control-center calendar"
