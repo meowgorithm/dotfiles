@@ -213,7 +213,30 @@ in {
     }
   ];
 
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox.override {
+      extraAutoConfig = ''
+        pref("general.config.sandbox_enabled", false);
+      '';
+    };
+    autoConfig = ''
+      const tabDirections = new Map([["BracketLeft", -1], ["BracketRight", 1]]);
+
+      Services.obs.addObserver(window => {
+        window.addEventListener("keydown", event => {
+          const direction = tabDirections.get(event.code);
+          if (!direction || !event.isTrusted || !event.ctrlKey || !event.shiftKey ||
+              event.altKey || event.metaKey || event.isComposing) {
+            return;
+          }
+
+          event.preventDefault();
+          window.gBrowser.tabContainer.advanceSelectedTab(direction, true, event);
+        }, { capture: true, mozSystemGroup: true });
+      }, "browser-delayed-startup-finished");
+    '';
+  };
   programs.google-chrome = {
     enable = true;
     policies.BackgroundModeEnabled = false;
