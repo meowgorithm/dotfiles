@@ -43,3 +43,15 @@ journalctl --user -u voxtype.service -b
 
 The journal names the physical GPU at startup. After the first transcription,
 it should show `using Vulkan0 backend` (or the selected Vulkan device index).
+
+## Figma on NixOS
+
+Launch **Figma** from the Noctalia launcher and sign in; authentication persists
+in the default Chromium profile. Open a design file, then go to **Preferences →
+Permissions and helpers → Apps on device → Connect** and allow Chromium's
+"access apps and services on this device" prompt. The helper should show
+**Connected** and makes local fonts available to Figma.
+
+The `figma-agent` user service is socket-activated on `127.0.0.1:44950` and
+rescans fontconfig directories and `~/.local/share/fonts` on every request, so
+new fonts are picked up automatically.
