@@ -113,6 +113,11 @@ scale = 1.6                                     # Logical size is mode size divi
 # [output.DP-1.layout.scrolling]
 # default_extent_fraction = 0.4
 
+# The Z13's built-in panel opens new columns at 2/3 width; the external 4K
+# monitors keep the global default.
+[output.eDP-1.layout.scrolling]
+default_extent_fraction = 0.667                  # Initial extent for new columns, 0.1-4.0
+
 # ────────────────────────────── Workspaces ──────────────────────────────────
 # Choose global workspace behavior. Each output uses dynamic workspaces unless
 # its output section defines a static count or list of names.
@@ -651,6 +656,13 @@ default_scrolling_extent = 0.333
 match.app_id = "^grok-bot$"
 match.output = ["^DP-1$", "^DP-3$"]
 default_scrolling_extent = 0.333
+
+# Terminals keep the global 1/2 width on the Z13's built-in panel, which now
+# opens other windows at 2/3.
+[[window_rule]]
+match.app_id = "^(kitty|com[.]mitchellh[.]ghostty)$"
+match.output = ["^eDP-1$"]
+default_scrolling_extent = 0.5
 
 [[window_rule]]
 match.app_id = "^clear$"
