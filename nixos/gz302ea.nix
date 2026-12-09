@@ -2,7 +2,10 @@
   services.asusd.enable = true;
 
   # Freeze workaround.
-  boot.kernelParams = ["amdgpu.cwsr_enable=0"];
+  boot.kernelParams = [
+    "amdgpu.cwsr_enable=0"
+    "amdgpu.ip_block_mask=0xfffff7ff"
+  ];
 
   # Suspend-drain fix.
   boot.extraModprobeConfig = ''
@@ -29,7 +32,6 @@
 
   systemd.services.lid-suspend = {
     description = "Suspend on lid close";
-    wantedBy = ["acpid.service"];
     after = ["acpid.service"];
     serviceConfig.Type = "oneshot";
     script = "systemctl suspend";

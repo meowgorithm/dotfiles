@@ -149,6 +149,20 @@ its `chrome_status_icon_1` tray ID.
 Use Charmtone for desktop UI colors, including the Voxtype overlay.
 See the README's local dictation section for Voxtype controls and diagnostics.
 
+### Lid suspend on baobao (ROG Flow Z13)
+
+`nixos/gz302ea.nix` is imported only by baobao. The ACPI lid-close event starts
+`lid-suspend.service` on demand. Do not make it wanted by `acpid.service`:
+that suspended the machine about five seconds into boot without a lid event.
+
+On Linux 7.3.7, amdgpu reported `IB test failed on vpe (-110)` after lid sleep
+and `resume of IP block <vpe_v6_1> failed -110` on another wake. The host's
+`amdgpu.ip_block_mask=0xfffff7ff` skips only the video processing engine, not
+the separate display or video codec blocks. The mask uses a **block index**:
+after changing kernels or GPUs, check `journalctl -k -b -g 'ip block'` and
+confirm VPE is still block 11. To undo the GPU workaround, remove just this
+parameter and rebuild, or select the previous NixOS generation at boot.
+
 ### Wacom Tablet (NixOS)
 
 The Intuos Pro M ("Wacom PTH-660") is driven by OpenTabletDriver, enabled via
