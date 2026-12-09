@@ -357,6 +357,7 @@ darwin) ;;
     scripts+=("umbriel-focus-follows-mouse")
     scripts+=("touchpad-profile")
     scripts+=("restart-noctalia")
+    scripts+=("gpg-fix-lock")
     ;;
 esac
 for script in "${scripts[@]}"; do

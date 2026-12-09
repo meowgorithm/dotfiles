@@ -252,6 +252,9 @@ X11-only (`xsetwacom`) and does not apply under Umbriel/Wayland.
 
 - `gpg-send`, `gpg-recv`: Key sharing utilities
 - `gpg-edit-key`: Edit GPG keys
+- `gpg-fix-lock`: Recover a stale keyboxd database lock on Linux. If the lock
+  PID was reused by an unrelated process, the script saves the old lock as
+  `pubring.db.lock.stale-*` and verifies that GPG can list keys again.
 - Encrypted environment files in `pantera/`
 
 ### Development Tools

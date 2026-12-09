@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+	printf 'gpg-fix-lock: %s\n' "$*" >&2
+	exit 1
+}
+
+verify() {
+	if [[ -v directory_fd ]]; then
+		exec {directory_fd}<&-
+	fi
+	timeout 15s gpg --homedir "$gpg_home" --batch --list-keys >/dev/null ||
+		fail 'GPG still cannot list keys.'
+}
+
+if [[ ${1:-} == --help ]]; then
+	printf 'Usage: gpg-fix-lock\nRecover a stale GnuPG keyboxd database lock on Linux.\n'
+	exit 0
+fi
+[[ $# == 0 ]] || fail 'usage: gpg-fix-lock'
+[[ $(uname -s) == Linux ]] || fail 'this script only supports Linux.'
+for tool in gpg gpgconf flock timeout; do
+	command -v "$tool" >/dev/null || fail "$tool not found."
+done
+
+gpg_home=$(gpgconf --list-dirs homedir)
+[[ -n "$gpg_home" ]] || fail 'could not determine the GnuPG home directory.'
+lock_dir="$gpg_home/public-keys.d"
+lock="$lock_dir/pubring.db.lock"
+
+if [[ -d "$lock_dir" ]]; then
+	exec {directory_fd}<"$lock_dir"
+	flock -n "$directory_fd" || fail 'another recovery is running.'
+fi
+
+if [[ ! -e "$lock" && ! -L "$lock" ]]; then
+	verify
+	printf 'GPG is working; no keyboxd lock needed recovery.\n'
+	exit 0
+fi
+[[ -f "$lock" && -O "$lock" && ! -L "$lock" ]] || fail 'refusing an unexpected lock file.'
+snapshot=$(stat -c '%d:%i:%s:%y:%z' -- "$lock")
+mapfile -t lock_fields <"$lock"
+[[ ${#lock_fields[@]} == 2 && ${lock_fields[0]} =~ ^[[:blank:]]*([1-9][0-9]{0,6})$ ]] ||
+	fail 'refusing a malformed lock file.'
+owner_pid=${BASH_REMATCH[1]}
+local_host=$(hostname)
+[[ ${lock_fields[1]} == "$local_host" ]] || fail 'refusing a lock from another host.'
+
+if [[ ! -d /proc/$owner_pid ]]; then
+	verify
+	printf 'GPG is working; it can recover locks from exited processes.\n'
+	exit 0
+fi
+
+owner_exe=$(readlink -- "/proc/$owner_pid/exe") || fail "cannot identify lock owner PID $owner_pid."
+case ${owner_exe##*/} in
+keyboxd | 'keyboxd (deleted)')
+	verify
+	printf 'GPG is working; left the live keyboxd lock in place.\n'
+	exit 0
+	;;
+esac
+
+backup=$(mktemp -- "$lock.stale-$owner_pid.XXXXXX")
+if [[ ! -L "$lock" && $(stat -c '%d:%i:%s:%y:%z' -- "$lock") == "$snapshot" ]] &&
+	[[ $(readlink -- "/proc/$owner_pid/exe") == "$owner_exe" ]] && mv -T -- "$lock" "$backup"; then
+	printf 'Moved stale lock to %s\n' "$backup"
+else
+	rm -f -- "$backup"
+	fail 'could not move the stale lock safely.'
+fi
+verify
+printf 'GPG is working.\n'
