@@ -354,6 +354,7 @@ in {
       wget
       wl-clipboard
       tree-sitter
+      unzip
       voxtype-vulkan
       xz
       yaml-language-server
