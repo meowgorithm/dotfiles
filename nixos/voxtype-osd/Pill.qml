@@ -10,7 +10,7 @@ Item {
     readonly property bool recording: daemonState === "recording"
     readonly property bool transcribing: daemonState === "transcribing"
     readonly property var colors: theme && theme.config ? theme.config.colors : ({})
-    readonly property real waveformNoiseFloor: 0.1
+    readonly property real waveformNoiseFloor: 0.02
     property var peaks: Array(14).fill(0)
 
     onRecordingChanged: peaks = Array(14).fill(0)
@@ -19,7 +19,8 @@ Item {
         target: root.audio
         enabled: root.recording && root.audio !== null
         function onFrameReceived(peak, rms, vad, timestamp) {
-            const level = (peak - root.waveformNoiseFloor) / (1 - root.waveformNoiseFloor);
+            const gained = peak * 5.0;
+            const level = Math.sqrt(Math.min(1, Math.max(0, (gained - root.waveformNoiseFloor) / (1 - root.waveformNoiseFloor))));
             root.peaks = root.peaks.slice(1).concat(Math.min(1, Math.max(0, level)));
         }
     }
