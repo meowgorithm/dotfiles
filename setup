@@ -221,6 +221,8 @@ if [[ $os = "darwin" ]]; then
     link "ssh/config.local.darwin" "$HOME/.ssh/config.local"
     link "git/local.darwin" "$XDG_CONFIG_HOME/git/local"
     link "gnupg/gpg-agent.conf.darwin" "$HOME/.gnupg/gpg-agent.conf"
+else
+    link "ssh/config.local.linux" "$HOME/.ssh/config.local"
 fi
 link "rio/config.toml" "$XDG_CONFIG_HOME/rio/config.toml"
 link "crush" "$XDG_CONFIG_HOME/crush"

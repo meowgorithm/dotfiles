@@ -218,6 +218,48 @@ plugin works in any mode because it emits wheel events on its own uinput
 device ("OpenTabletDriver Mouse Wheel"). The old `setup-wacom` script is
 X11-only (`xsetwacom`) and does not apply under Umbriel/Wayland.
 
+### YubiKey (NixOS)
+
+The YubiKey C Bio is a FIDO2/U2F-only key: `ykman info` reports PIV, OpenPGP,
+OATH, and Yubico OTP as unavailable, so it cannot hold GPG keys or PIV
+certificates. It is used for FIDO2 SSH keys and U2F login.
+
+`nixos/yubikey.nix` (imported from `configuration.nix`) enables
+`programs.yubikey-manager` (ykman, pcscd, and the udev rules that grant
+`uaccess` on the key), `programs.yubikey-touch-detector`, `libfido2` for
+`fido2-token`, and `security.pam.u2f` with `control = "sufficient"`: a
+registered key touch logs in without a password, and the password still works
+when the key is absent. U2F is disabled for `sshd` so a remote login cannot be
+satisfied by the key alone.
+
+Enroll the key for login (touch it when it blinks) and create the SSH key:
+
+```bash
+mkdir -p ~/.config/Yubico
+pamu2fcfg > ~/.config/Yubico/u2f_keys   # touch the key
+ssh-keygen -t ed25519-sk -f ~/.ssh/id_ed25519_sk
+```
+
+`services.pcscd.ignoreReaderNames = [ "Yubico" ]` hides the key's CCID
+interface from PC/SC. Without it, OpenSSH sees the key twice (HID and
+`pcsc://slot0`), enters its "touch to select the key" step, and can fail
+enrollment with "invalid format" or "device not found". The key is
+non-resident: copy `~/.ssh/id_ed25519_sk` to use it on another machine.
+`ssh/config.local.linux` (linked to `~/.ssh/config.local` on non-macOS hosts)
+offers it first for github.com. Enrollment data and the private key handle
+live in the home directory, not in the repo.
+
+The key has Always Require UV on, so every SK signing wants a fingerprint. If
+signing fails with "incorrect passphrase supplied to decrypt private key", the
+real error is `FIDO_ERR_OPERATION_DENIED` (the fingerprint was not accepted, no
+passphrase is involved); retry with an enrolled finger, or turn the device
+policy off with `ykman fido config toggle-always-uv`, after which a plain
+touch signs.
+
+Diagnostics: `ykman info`, `ykman fido info`, `fido2-token -L`, and
+`journalctl -u pcscd`. Fingerprints and the FIDO PIN are managed with
+`ykman fido fingerprints add|delete|list` and `ykman fido access change-pin`.
+
 ## Important Notes
 
 ### Workflow

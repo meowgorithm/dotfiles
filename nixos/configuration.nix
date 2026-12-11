@@ -121,6 +121,7 @@ in {
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
     inputs.luciole.nixosModules.default
+    ./yubikey.nix
   ];
 
   # Binary cache for the noctalia flake input. Umbriel has no cache and
