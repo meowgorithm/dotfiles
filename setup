@@ -374,6 +374,9 @@ darwin) ;;
     scripts+=("gpg-fix-lock")
     ;;
 esac
+if [[ $(hostname) == "baobao" ]]; then
+    scripts+=("restart-wifi")
+fi
 for script in "${scripts[@]}"; do
     link "scripts/$script" "$HOME/.bin/$script"
 done

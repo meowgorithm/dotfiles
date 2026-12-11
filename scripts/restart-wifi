@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $(hostname) != "baobao" ]]; then
+	echo "error: restart-wifi only runs on baobao (ROG Flow Z13 GZ302EA)" >&2
+	exit 1
+fi
+
+if ! lsmod | grep -q '^mt7925e'; then
+	echo "error: mt7925e driver is not loaded" >&2
+	exit 1
+fi
+
+echo "Reloading mt7925e wifi driver..."
+sudo modprobe -r mt7925e
+sleep 2
+sudo modprobe mt7925e
+
+for _ in {1..15}; do
+	if [[ -d /sys/class/net/wlp194s0 ]]; then
+		echo "Wifi card restarted; NetworkManager will reconnect"
+		exit 0
+	fi
+	sleep 1
+done
+
+echo "error: wlp194s0 did not come back after driver reload" >&2
+exit 1
