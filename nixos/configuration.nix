@@ -355,7 +355,10 @@ in {
       wget
       wl-clipboard
       tree-sitter
+      uhubctl
       unzip
+      usbutils
+      v4l-utils
       voxtype-vulkan
       xz
       yaml-language-server
