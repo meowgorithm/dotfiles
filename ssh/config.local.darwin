@@ -1,0 +1,6 @@
+# YubiKey Bio (FIDO2) hardware-backed SSH key.
+# Requires Homebrew OpenSSH: Apple's /usr/bin/ssh has no FIDO2 provider.
+Host github.com
+  IdentityFile ~/.ssh/id_ed25519_sk
+  IdentityFile ~/.ssh/id_ed25519
+  User git

@@ -1,0 +1,2 @@
+[core]
+	sshCommand = /opt/homebrew/bin/ssh

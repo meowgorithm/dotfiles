@@ -51,3 +51,6 @@
 	smudge = "git-lfs smudge -- %f"
 [pull]
 	ff = only
+
+[include]
+	path = ~/.config/git/local

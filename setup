@@ -213,6 +213,15 @@ link "git/ignore" "$XDG_CONFIG_HOME/git/ignore"
 link "readline/inputrc" "$HOME/.inputrc"
 link "nixpkgs/config.nix" "$XDG_CONFIG_HOME/nixpkgs/config.nix"
 link "ssh/config" "$HOME/.ssh/config"
+
+# YubiKey (FIDO2) SSH key and GPG pinentry. On macOS the SSH key needs
+# Homebrew OpenSSH, since Apple's /usr/bin/ssh ships without a FIDO security
+# key provider, and passphrase prompts need pinentry-mac (no TTY in agents).
+if [[ $os = "darwin" ]]; then
+    link "ssh/config.local.darwin" "$HOME/.ssh/config.local"
+    link "git/local.darwin" "$XDG_CONFIG_HOME/git/local"
+    link "gnupg/gpg-agent.conf.darwin" "$HOME/.gnupg/gpg-agent.conf"
+fi
 link "rio/config.toml" "$XDG_CONFIG_HOME/rio/config.toml"
 link "crush" "$XDG_CONFIG_HOME/crush"
 link "pantera/skills" "$XDG_DATA_HOME/meowgorithm/skills"
