@@ -47,9 +47,18 @@
 
   # Prevent USB autosuspend for ASUS 5M webcam (636e:0bda).
   # The device fails to resume from suspend (error -22) and disconnects.
+  #
+  # Also disable PS/2 (serio0) wakeup so plugging/unplugging the power cord
+  # doesn't resume suspend. The EC raises a spurious i8042 IRQ1 alongside the
+  # ACPI SCI on AC plug/unplug (and on Charging->Full); the ACPI event is
+  # correctly cancelled but the IRQ1 wakeup still resumes s2idle. The folio
+  # keyboard is USB, so nothing is lost. Upstream quirk dea72765985f
+  # ("platform/x86/amd/pmc: Add spurious_8042 to ASUS ROG Flow Z13 GZ302EA")
+  # is not in this kernel yet.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="636e", ATTR{idProduct}=="0bda", ATTR{power/autosuspend}="-1"
     ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="636e", ATTR{idProduct}=="0bda", ATTR{power/control}="on"
+    ACTION=="add", SUBSYSTEM=="serio", KERNEL=="serio0", ATTR{power/wakeup}="disabled"
   '';
 
   # Rebind the xHCI controller after suspend so the webcam re-enumerates.
