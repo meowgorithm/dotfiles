@@ -124,11 +124,18 @@ in {
     ./yubikey.nix
   ];
 
-  # Binary cache for the noctalia flake input. Umbriel has no cache and
-  # builds from source.
+  # Binary caches for the noctalia-dev flake inputs. The noctalia cache
+  # carries noctalia, luciole and noctalia-greeter; umbriel publishes its
+  # own cache (and mirrors it there).
   nix.settings = {
-    extra-substituters = ["https://noctalia.cachix.org"];
-    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+      "https://umbriel.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+    ];
     trusted-users = [mainUser];
   };
 
