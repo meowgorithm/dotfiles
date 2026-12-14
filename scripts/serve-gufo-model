@@ -18,14 +18,16 @@ if [[ ! -f "$installed" ]]; then
 fi
 
 choices="$(
-	jq -r '.models[] | [.id, ([.components[].role] | join(", "))] | @tsv' "$installed" |
+	jq -r '.models[] | [.id, ([.components[].role] | join(", ")), .extension] | @tsv' "$installed" |
 		awk -F '\t' '
 			{
-				line = sprintf("%s  ·  %s", $1, $2)
-				if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
+				if ($3 == "loom") line = sprintf("%s  ·  loom kernels (AMD)", $1)
+				else line = sprintf("%s  ·  %s", $1, $2)
+				if ($3 == "loom" && $1 ~ /qwen4/) loom = loom line "\n"
+				else if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
 				else other = other line "\n"
 			}
-			END { printf "%s%s", qwen4, other }
+			END { printf "%s%s%s", loom, qwen4, other }
 		'
 )"
 
@@ -46,14 +48,28 @@ model="${choice%%[[:space:]]*}"
 
 serve_args=(--model "$model")
 
-dflash_entry="$(
-	jq -r --arg id "$model" \
-		'.models[] | select(.id == $id) | .components[] | select(.role == "dflash2") | .entry' \
-		"$installed"
+extension="$(
+	jq -r --arg id "$model" '.models[] | select(.id == $id) | .extension' "$installed"
 )"
 
-if [[ -n "$dflash_entry" ]]; then
-	serve_args+=(--speculative dflash2 --dflash-model "$models_dir/$model/$dflash_entry")
+if [[ "$extension" == "loom" ]]; then
+	card="$models_dir/$model/model.json"
+	if [[ -f "$card" ]]; then
+		served_name="$(jq -r '.model.name // empty' "$card")"
+		if [[ -n "$served_name" ]]; then
+			serve_args+=(--served-model-name "$served_name")
+		fi
+	fi
+else
+	dflash_entry="$(
+		jq -r --arg id "$model" \
+			'.models[] | select(.id == $id) | .components[] | select(.role == "dflash2") | .entry' \
+			"$installed"
+	)"
+
+	if [[ -n "$dflash_entry" ]]; then
+		serve_args+=(--speculative dflash2 --dflash-model "$models_dir/$model/$dflash_entry")
+	fi
 fi
 
 exec gufo serve llm "${serve_args[@]}" "$@"

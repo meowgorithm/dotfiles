@@ -283,8 +283,9 @@ See `pantera/AGENTS.md` for YubiKey setup, enrollment, and recovery.
 - `kitty-here`: New kitty window in the focused terminal's directory (Umbriel
   terminal keybind). Uses kitty's remote control socket, enabled by `listen_on`
   in `kitty/kitty.conf`
-- `install-gufo-model`, `serve-gufo-model`: Pick an installed gufo model and
-  install it, or serve it (Qwen4 models run with the DFlash2 drafter)
+- `install-gufo-model`, `serve-gufo-model`: Pick a gufo model to install or
+  serve (Qwen4 models run with the DFlash2 drafter). Both pickers also offer
+  the Qwen4 Loom kernel packages for AMD, listed first
 
 ### Local LLM (gufo)
 
@@ -295,6 +296,15 @@ See `pantera/AGENTS.md` for YubiKey setup, enrollment, and recovery.
 server exits after loading the weights. The global `crush/crushrc` registers
 the `gufo` provider and sets it as the large and small model, so Crush needs
 the server running before it starts a session.
+
+Both pickers also offer the Qwen4 Loom kernel packages for AMD (Strix Halo),
+listed first. gufo installs them by repository but registers a normalized id
+(`qwen4-35b-a3b-ud-q4_k_xl-loom`, extension `loom`), reusing the native model's
+GGUF weights. `serve-gufo-model` serves loom packages with no speculative
+flags: the card's hybrid DFlash2+MTP drafter is automatic, and forcing
+`--speculative dflash2` breaks MTP parameter indexing (`blk.40.nextn` missing).
+It also passes `--served-model-name` from the card's `model.name`, since gufo
+otherwise exposes the card's repo id and Crush would not match it.
 
 ### GPG
 

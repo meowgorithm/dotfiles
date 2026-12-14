@@ -9,18 +9,33 @@ for cmd in gufo gum; do
 	fi
 done
 
+loom_models=(
+	"loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom"
+	"loom-fun/unsloth-Qwen4-35B-A3B-UD-Q8_K_XL-loom"
+)
+
+model_list="$(gufo model list)"
+
+loom_extra=""
+for model in "${loom_models[@]}"; do
+	if ! grep -qF "$model" <<<"$model_list"; then
+		loom_extra+="$model  ·  loom kernels (AMD)"$'\n'
+	fi
+done
+
 choices="$(
-	gufo model list |
-		awk '
-			$1 == "ID" { found = 1; next }
-			found && NF {
-				line = $0
-				sub(/^[[:space:]]+/, "", line)
-				if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
-				else other = other line "\n"
-			}
-			END { printf "%s%s", qwen4, other }
-		'
+	awk -v loom_extra="$loom_extra" '
+		$1 == "ID" { found = 1; next }
+		found && !NF { found = 0; next }
+		found && NF {
+			line = $0
+			sub(/^[[:space:]]+/, "", line)
+			if ($1 ~ /^loom-fun\/.*Qwen4/) loom = loom line "\n"
+			else if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
+			else other = other line "\n"
+		}
+		END { printf "%s%s%s%s", loom, loom_extra, qwen4, other }
+	' <<<"$model_list"
 )"
 
 if [[ -z "$choices" ]]; then
