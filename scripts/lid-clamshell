@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Clamshell panel control for the ROG Flow Z13 (baobao).
+#
+# close: remove the internal panel while an external display is connected, so
+#        the lid can stay closed on the external monitor without suspending.
+# open:  restore the internal panel.
+#
+# Wired to umbriel's [events] lid_close / lid_open hooks. The suspend decision
+# itself lives in nixos/gz302ea.nix (lid-suspend.service).
+
+internal=eDP-1
+
+# Lid hooks may not inherit WAYLAND_DISPLAY / UMBRIEL_SOCKET, so locate the
+# compositor IPC socket explicitly when neither is set.
+if [[ -z ${UMBRIEL_SOCKET:-} && -z ${WAYLAND_DISPLAY:-} ]]; then
+	for sock in "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/umbriel-*.sock; do
+		if [[ -S $sock ]]; then
+			export UMBRIEL_SOCKET=$sock
+			break
+		fi
+	done
+fi
+
+has_external() {
+	local status connector
+	for status in /sys/class/drm/card*-*/status; do
+		connector=${status%/status}
+		connector=${connector##*/}
+		case $connector in
+		*-eDP-* | *-Writeback-*) continue ;;
+		esac
+		if [[ $(cat "$status") == connected ]]; then
+			return 0
+		fi
+	done
+	return 1
+}
+
+case ${1:-} in
+close)
+	if has_external; then
+		umbriel msg output-disable "$internal"
+	fi
+	;;
+open)
+	umbriel msg output-enable "$internal"
+	;;
+*)
+	echo "usage: lid-clamshell {close|open}" >&2
+	exit 1
+	;;
+esac

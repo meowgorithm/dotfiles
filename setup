@@ -378,6 +378,7 @@ darwin) ;;
 esac
 if [[ $(hostname) == "baobao" ]]; then
     scripts+=("restart-wifi")
+    scripts+=("lid-clamshell")
 fi
 for script in "${scripts[@]}"; do
     link "scripts/$script" "$HOME/.bin/$script"

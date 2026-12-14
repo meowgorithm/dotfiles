@@ -66,8 +66,8 @@ honor_restored_maximize = false                 # Honor restored maximized state
 # Documentation: https://docs.noctalia.dev/umbriel/configuration/#events
 
 [events]
-# lid_close = "notify-send 'The laptop lid is closed'"
-# lid_open = "notify-send 'The laptop lid is open'"
+lid_close = "$HOME/.bin/lid-clamshell close"
+lid_open = "$HOME/.bin/lid-clamshell open"
 
 # ─────────────────────────────── Outputs ────────────────────────────────────
 # Configure monitor identity, mode, logical placement, scaling, HDR, VRR, and

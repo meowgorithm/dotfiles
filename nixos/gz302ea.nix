@@ -31,10 +31,22 @@
   };
 
   systemd.services.lid-suspend = {
-    description = "Suspend on lid close";
+    description = "Suspend on lid close unless an external display is connected";
     after = ["acpid.service"];
     serviceConfig.Type = "oneshot";
-    script = "systemctl suspend";
+    script = ''
+      for status in /sys/class/drm/card*-*/status; do
+        connector=''${status%/status}
+        connector=''${connector##*/}
+        case "$connector" in
+          *-eDP-*|*-Writeback-*) continue ;;
+        esac
+        if [ "$(cat "$status")" = connected ]; then
+          exit 0
+        fi
+      done
+      systemctl suspend
+    '';
   };
 
   services.acpid = {
