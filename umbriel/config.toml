@@ -101,6 +101,9 @@ scale = 1.6                                     # Logical size is mode size divi
 # workspaces = 5                                # Anonymous fixed positions; omit for dynamic
 # workspace_axis = "horizontal"                 # vertical or horizontal workspace arrangement
 
+[output."Apple Computer Inc StudioDisplay 0x62EF6660"]
+scale = 1.6
+
 # Replace the count with ["WEB", "CHAT", "MEDIA"] for named static workspaces,
 # or with "dynamic" to state the dynamic default explicitly. A dynamic output
 # can keep a minimum number of workspaces instead, so a bar always shows them:
