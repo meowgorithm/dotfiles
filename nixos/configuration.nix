@@ -263,6 +263,7 @@ in {
       tmux
       vim
       wget
+      whatsapp-electron
       wl-clipboard
       tree-sitter
       uhubctl
