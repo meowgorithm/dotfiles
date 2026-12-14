@@ -276,7 +276,6 @@ in {
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs;
     [
-      _1password-gui
       (writeTextDir "share/icons/hicolor/scalable/apps/1password-symbolic.svg" (builtins.readFile ./1password-symbolic.svg))
       adwaita-icon-theme
       age
@@ -391,6 +390,10 @@ in {
   ];
 
   programs = {
+    _1password-gui = {
+      enable = true;
+      polkitPolicyOwners = [mainUser];
+    };
     noctalia = {
       enable = true;
       package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;

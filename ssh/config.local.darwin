@@ -1,4 +1,5 @@
-# YubiKey Bio (FIDO2) hardware-backed SSH key.
+# YubiKey (FIDO2) hardware-backed SSH key, with the software key as a
+# fallback so a lost YubiKey cannot lock us out.
 # Requires Homebrew OpenSSH: Apple's /usr/bin/ssh has no FIDO2 provider.
 Host github.com
   IdentityFile ~/.ssh/id_ed25519_sk

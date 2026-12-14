@@ -1,4 +1,3 @@
-# YubiKey Bio (FIDO2) hardware-backed SSH key.
 Host github.com
   IdentityFile ~/.ssh/id_ed25519_sk
   IdentityFile ~/.ssh/id_ed25519
