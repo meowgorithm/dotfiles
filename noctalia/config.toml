@@ -125,7 +125,7 @@ builtin_ids = ["luciole"]
 [hooks]
 theme_mode_changed = '''
 case "$NOCTALIA_THEME_MODE" in
-light) noctalia msg wallpaper-set 'color:#F7F6FB' ;;
+light) noctalia msg wallpaper-set "${XDG_CONFIG_HOME:-$HOME/.config}/noctalia/steep.png" ;;
 dark) noctalia msg wallpaper-set "${XDG_CONFIG_HOME:-$HOME/.config}/noctalia/pepper.png" ;;
 esac
 '''
