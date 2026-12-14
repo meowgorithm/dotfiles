@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+models_dir="${GUFO_MODELS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gufo/models}"
+installed="$models_dir/installed.json"
+
+for cmd in gufo gum jq; do
+	if ! command -v "$cmd" &>/dev/null; then
+		echo "error: $cmd not found" >&2
+		exit 1
+	fi
+done
+
+if [[ ! -f "$installed" ]]; then
+	echo "error: no installed models found at $installed" >&2
+	exit 1
+fi
+
+choices="$(
+	jq -r '.models[] | [.id, ([.components[].role] | join(", "))] | @tsv' "$installed" |
+		awk -F '\t' '
+			{
+				line = sprintf("%s  ·  %s", $1, $2)
+				if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
+				else other = other line "\n"
+			}
+			END { printf "%s%s", qwen4, other }
+		'
+)"
+
+if [[ -z "$choices" ]]; then
+	echo "error: no installed models to serve" >&2
+	exit 1
+fi
+
+if ! choice="$(
+	printf '%s' "$choices" |
+		gum choose --header="Which gufo model to serve?" --height=15
+)"; then
+	exit 0
+fi
+[[ -n "$choice" ]] || exit 0
+
+model="${choice%%[[:space:]]*}"
+
+serve_args=(--model "$model")
+
+dflash_entry="$(
+	jq -r --arg id "$model" \
+		'.models[] | select(.id == $id) | .components[] | select(.role == "dflash2") | .entry' \
+		"$installed"
+)"
+
+if [[ -n "$dflash_entry" ]]; then
+	serve_args+=(--speculative dflash2 --dflash-model "$models_dir/$model/$dflash_entry")
+fi
+
+exec gufo serve llm "${serve_args[@]}" "$@"

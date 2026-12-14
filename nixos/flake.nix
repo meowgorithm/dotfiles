@@ -11,10 +11,12 @@
     extra-substituters = [
       "https://noctalia.cachix.org"
       "https://umbriel.cachix.org"
+      "https://gufo.cachix.org"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+      "gufo.cachix.org-1:rfZe3n4lHINgyoACKzs5EthIZmBNvEyCCtufUpth0PE="
     ];
   };
 
@@ -42,6 +44,11 @@
       url = "github:aaddrick/claude-desktop-debian";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gufo = {
+      url = "github:gufo-org/gufo";
+      # No nixpkgs.follows: the package must match the store paths built by
+      # upstream CI and served from gufo.cachix.org, or it rebuilds locally.
+    };
   };
 
   outputs = {
@@ -50,7 +57,6 @@
     ...
   } @ inputs: {
     nixosConfigurations = {
-
       baobao = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
@@ -102,7 +108,6 @@
           ./celeste-hardware-configuration.nix
         ];
       };
-
     };
   };
 }

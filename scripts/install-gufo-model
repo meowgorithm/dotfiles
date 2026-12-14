@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+for cmd in gufo gum; do
+	if ! command -v "$cmd" &>/dev/null; then
+		echo "error: $cmd not found" >&2
+		exit 1
+	fi
+done
+
+choices="$(
+	gufo model list |
+		awk '
+			$1 == "ID" { found = 1; next }
+			found && NF {
+				line = $0
+				sub(/^[[:space:]]+/, "", line)
+				if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
+				else other = other line "\n"
+			}
+			END { printf "%s%s", qwen4, other }
+		'
+)"
+
+if [[ -z "$choices" ]]; then
+	echo "error: gufo reported no models" >&2
+	exit 1
+fi
+
+if ! choice="$(
+	printf '%s' "$choices" |
+		gum choose --header="Which gufo model?" --height=15
+)"; then
+	exit 0
+fi
+[[ -n "$choice" ]] || exit 0
+
+model="$(awk '{ print $1 }' <<<"$choice")"
+
+gufo model install "$model"

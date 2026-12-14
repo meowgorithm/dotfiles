@@ -232,7 +232,11 @@ in {
   # User accounts.
   users.users.${mainUser} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "postgres" "plugdev"] ++ lib.optionals (builtins.elem hostname ["whitenoise" "celeste"]) ["i2c"];
+    # video/render cover GPU and NPU access (/dev/kfd, /dev/dri/renderD*,
+    # /dev/accel/accel0), which Gufo needs.
+    extraGroups =
+      ["wheel" "postgres" "plugdev" "video" "render"]
+      ++ lib.optionals (builtins.elem hostname ["whitenoise" "celeste"]) ["i2c"];
     packages = [];
   };
 

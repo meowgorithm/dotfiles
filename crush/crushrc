@@ -38,3 +38,17 @@ hook add StopFailure \
     --command "$HOME/.config/crush/hooks/grokbot-notify.sh" \
     --name grokbot \
     --timeout 15
+
+provider add gufo \
+    --type completions \
+    --base-url "http://127.0.0.1:8080/v1" \
+    --api-key "gufo"
+
+model add gufo/Qwen4-35B-A3B \
+    --name "Qwen4 35B-A3B" \
+    --context-window 1048576 \
+    --supports-images true \
+    --thinking toggleable
+
+model large gufo/Qwen4-35B-A3B
+model small gufo/Qwen4-35B-A3B

@@ -265,6 +265,18 @@ See `pantera/AGENTS.md` for YubiKey setup, enrollment, and recovery.
 - `kitty-here`: New kitty window in the focused terminal's directory (Umbriel
   terminal keybind). Uses kitty's remote control socket, enabled by `listen_on`
   in `kitty/kitty.conf`
+- `install-gufo-model`, `serve-gufo-model`: Pick an installed gufo model and
+  install it, or serve it (Qwen4 models run with the DFlash2 drafter)
+
+### Local LLM (gufo)
+
+`gufo serve llm` exposes an OpenAI-compatible server on
+`http://127.0.0.1:8080/v1` (served model id `Qwen4-35B-A3B`, 1M context).
+`serve-gufo-model` passes `--dflash-model` the drafter GGUF file from
+`installed.json`, not the model directory: a directory fails to mmap and the
+server exits after loading the weights. The global `crush/crushrc` registers
+the `gufo` provider and sets it as the large and small model, so Crush needs
+the server running before it starts a session.
 
 ### GPG
 
@@ -294,4 +306,3 @@ All commit messages should:
 
 - Be one line
 - Be under 78 columns
-- Include Crush attribution when appropriate
