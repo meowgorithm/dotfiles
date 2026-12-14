@@ -424,6 +424,8 @@ in {
       settings = {
         session.default = "Umbriel";
         user.default = mainUser;
+        # Submit an empty password so pam_u2f can log in with a key touch.
+        auth.allow_empty_password = true;
         cursor = {
           path = pkgs.adwaita-icon-theme;
           theme = "Adwaita";

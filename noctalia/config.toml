@@ -97,6 +97,10 @@ focused_color = "#BFBCC8"
 occupied_color = "#858392"
 empty_color = "#605F6B"
 
+[lockscreen]
+# Empty submit feeds pam_u2f, so unlocking is a key touch instead of typing.
+allow_empty_password = true
+
 [idle]
 behavior_order = ["lock", "screen-off"]
 

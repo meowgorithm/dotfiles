@@ -7,7 +7,13 @@
   security.pam.u2f = {
     enable = true;
     control = "sufficient";
-    settings.cue = true;
+    settings = {
+      cue = true;
+      # FIDO credentials are bound to this origin. Pinning it instead of using
+      # the default pam://$HOSTNAME lets one u2f_keys work on every host;
+      # enroll with `pamu2fcfg -u christian -o pam://yubikey`.
+      origin = "pam://yubikey";
+    };
   };
 
   # Never let a remote SSH login be satisfied by the key alone.
