@@ -42,7 +42,8 @@ hook add StopFailure \
 provider add gufo \
     --type completions \
     --base-url "http://127.0.0.1:8080/v1" \
-    --api-key "gufo"
+    --api-key "gufo" \
+    --discover-models true
 
 model add gufo/Qwen4-35B-A3B \
     --name "Qwen4 35B-A3B" \

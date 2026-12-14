@@ -1,10 +1,10 @@
-id = "christian/gufo-toggle"
-name = "gufo Qwen4 Toggle"
+id = "christian/llama-swap-toggle"
+name = "llama-swap Toggle"
 version = "1.0.0"
 plugin_api = 52
 author = "christian"
 icon = "cpu"
-description = "Start and stop the gufo Qwen4 user service"
+description = "Show and toggle the llama-swap user service"
 dependencies = ["systemctl"]
 
 [[widget]]

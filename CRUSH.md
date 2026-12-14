@@ -287,10 +287,22 @@ See `pantera/AGENTS.md` for YubiKey setup, enrollment, and recovery.
   serve (Qwen4 models run with the DFlash2 drafter). Both pickers also offer
   the Qwen4 Loom kernel packages for AMD, listed first
 
-### Local LLM (gufo)
+### Local LLM (llama-swap and gufo)
 
-`gufo serve llm` exposes an OpenAI-compatible server on
-`http://127.0.0.1:8080/v1` (served model id `Qwen4-35B-A3B`, 1M context).
+On baobao, `llama-swap.service` starts at login and exposes
+`http://127.0.0.1:8080/v1`. The Noctalia widget shows its status and toggles
+it on click. The proxy
+starts the gufo Qwen4 Loom model on demand when a client requests
+`Qwen4-35B-A3B` and waits for `/v1/models` before forwarding requests. Models
+unload after three minutes idle; the proxy keeps running. It listens only on loopback. Install that model first with `install-gufo-model`;
+an absent model causes the first inference request to fail. Use
+`systemctl --user start llama-swap.service` or `systemctl --user stop llama-swap.service`
+to control the proxy. During migration, starting it stops the old
+`gufo-qwen4.service` if still active; a manually started server on port 8080
+must be stopped separately. Additional models need explicit llama-swap
+configuration before they can be selected.
+
+The served model id remains `Qwen4-35B-A3B` (1M context).
 `serve-gufo-model` passes `--dflash-model` the drafter GGUF file from
 `installed.json`, not the model directory: a directory fails to mmap and the
 server exits after loading the weights. The global `crush/crushrc` registers

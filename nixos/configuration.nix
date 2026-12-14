@@ -374,9 +374,11 @@ in {
     };
   };
 
-  systemd.user.services.gufo-qwen4 = lib.mkIf isStrixHalo {
-    description = "gufo Qwen4 LLM server";
-    unitConfig.ConditionPathExists = "%h/.local/share/gufo/models/qwen4-35b-a3b-ud-q4_k_xl-loom/model.json";
+  systemd.user.services.llama-swap = lib.mkIf isStrixHalo {
+    description = "llama-swap local LLM proxy";
+    conflicts = ["gufo-qwen4.service"];
+    after = ["gufo-qwen4.service"];
+    wantedBy = ["default.target"];
     path = [
       inputs.gufo.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.bash
@@ -384,7 +386,15 @@ in {
     ];
     environment.GUFO_MODEL = "qwen4-35b-a3b-ud-q4_k_xl-loom";
     serviceConfig = {
-      ExecStart = "%h/.bin/serve-gufo-model --host 127.0.0.1 --port 8080";
+      ExecStart = "${pkgs.llama-swap}/bin/llama-swap -listen 127.0.0.1:8080 -config ${pkgs.writeText "llama-swap.yaml" ''
+        healthCheckTimeout: 600
+        globalTTL: 180
+        models:
+          Qwen4-35B-A3B:
+            cmd: ${pkgs.bash}/bin/bash ${../scripts/serve-gufo-model} --host 127.0.0.1 --port ''${PORT}
+            proxy: http://127.0.0.1:''${PORT}
+            checkEndpoint: /v1/models
+      ''}";
       Restart = "on-failure";
       RestartSec = 10;
     };
