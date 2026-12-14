@@ -65,12 +65,12 @@
         };
         modules = [
           ./configuration.nix
-          ./discord.nix
-          ./figma.nix
-          ./podman.nix
-          ./zoom.nix
-          ./gz302ea.nix
-          ./baobao-hardware-configuration.nix
+          ./modules/discord.nix
+          ./modules/figma/default.nix
+          ./modules/podman.nix
+          ./modules/zoom.nix
+          ./hosts/baobao/default.nix
+          ./hosts/baobao/hardware-configuration.nix
         ];
       };
 
@@ -82,12 +82,12 @@
         };
         modules = [
           ./configuration.nix
-          ./discord.nix
-          ./figma.nix
-          ./podman.nix
-          ./zoom.nix
-          ./rtx3090.nix
-          ./whitenoise-hardware-configuration.nix
+          ./modules/discord.nix
+          ./modules/figma/default.nix
+          ./modules/podman.nix
+          ./modules/zoom.nix
+          ./hosts/whitenoise/rtx3090.nix
+          ./hosts/whitenoise/hardware-configuration.nix
         ];
       };
 
@@ -99,13 +99,13 @@
         };
         modules = [
           ./configuration.nix
-          ./discord.nix
-          ./figma.nix
-          ./podman.nix
-          ./zoom.nix
-          ./rtx4090.nix
-          ./celeste.nix
-          ./celeste-hardware-configuration.nix
+          ./modules/discord.nix
+          ./modules/figma/default.nix
+          ./modules/podman.nix
+          ./modules/zoom.nix
+          ./hosts/celeste/rtx4090.nix
+          ./hosts/celeste/default.nix
+          ./hosts/celeste/hardware-configuration.nix
         ];
       };
     };

@@ -1,4 +1,4 @@
-# celeste-only tweaks
+# Celeste: desktop with an RTX 4090 and MediaTek MT7927 wireless.
 { pkgs, ... }:
 
 {

@@ -11,140 +11,18 @@
 }: let
   mainUser = "christian";
   isStrixHalo = hostname == "baobao";
-
-  whisperModel = pkgs.fetchurl {
-    url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin";
-    hash = "sha256-H8cPd0046xaZk6w5Huo1fvR8iHV+9y7llDh5t+jivGk=";
-  };
-
-  voxtypeConfig = (pkgs.formats.toml {}).generate "voxtype.toml" {
-    engine = "whisper";
-    state_file = "auto";
-    hotkey.enabled = false;
-
-    osd = {
-      enabled = true;
-      frontend = "quickshell";
-      palette = "package";
-      style = "${./voxtype-osd}";
-    };
-
-    audio = {
-      device = "default";
-      feedback = {
-        enabled = true;
-        theme = "subtle";
-        volume = 0.2;
-      };
-    };
-
-    vad = {
-      enabled = true;
-      backend = "energy";
-    };
-
-    whisper = {
-      mode = "local";
-      model = "${whisperModel}";
-      language = "en";
-      translate = false;
-      on_demand_loading = false;
-      gpu_isolation = false;
-      context_window_optimization = false;
-      initial_prompt = "Technical discussion about Charm, Crush, Hyper, Prism, NixOS, Noctalia, Umbriel, Wayland, GitHub, NVIDIA, Vulkan, CUDA, ROCm, APIs, LLMs, SLMs, and GPUs.";
-    };
-
-    text.smart_auto_submit = false;
-    output = {
-      mode = "type";
-      driver_order = ["wtype" "clipboard"];
-      fallback_to_clipboard = true;
-      restore_clipboard = true;
-      type_delay_ms = 0;
-      auto_submit = false;
-      wait_for_modifier_release = false;
-      notification = {
-        on_recording_start = false;
-        on_recording_stop = false;
-        on_transcription = false;
-        on_no_speech = true;
-      };
-    };
-  };
-
-  # Gmail in its own Chrome/Chromium app window.
-  gmail = pkgs.symlinkJoin {
-    name = "gmail";
-    paths = [
-      (pkgs.makeDesktopItem {
-        name = "gmail";
-        desktopName = "Gmail";
-        comment = "Gmail in its own window";
-        exec = "gmail";
-        icon = "gmail";
-        terminal = false;
-        categories = ["Network" "Email"];
-        startupWMClass = "gmail";
-      })
-      (pkgs.runCommand "gmail-launcher" {} ''
-        install -Dm755 ${./gmail.sh} $out/bin/gmail
-        patchShebangs $out/bin/gmail
-        install -Dm644 ${./gmail.svg} $out/share/icons/hicolor/scalable/apps/gmail.svg
-      '')
-    ];
-  };
-
-  # Linear in its own Chrome/Chromium app window. There is no Linux build in
-  # nixpkgs, so this wraps the web app.
-  linear = pkgs.symlinkJoin {
-    name = "linear";
-    paths = [
-      (pkgs.makeDesktopItem {
-        name = "linear";
-        desktopName = "Linear";
-        comment = "Linear in its own window";
-        exec = "linear";
-        icon = "linear";
-        terminal = false;
-        categories = ["Network" "ProjectManagement"];
-        startupWMClass = "linear";
-      })
-      (pkgs.runCommand "linear-launcher" {} ''
-        install -Dm755 ${./linear.sh} $out/bin/linear
-        patchShebangs $out/bin/linear
-        install -Dm644 ${./linear.svg} $out/share/icons/hicolor/scalable/apps/linear.svg
-      '')
-    ];
-  };
-
-  # Twitter/X in its own Chrome/Chromium app window.
-  twitter = pkgs.symlinkJoin {
-    name = "twitter";
-    paths = [
-      (pkgs.makeDesktopItem {
-        name = "twitter";
-        desktopName = "Twitter";
-        comment = "Twitter in its own window";
-        exec = "twitter";
-        icon = "twitter";
-        terminal = false;
-        categories = ["Network" "InstantMessaging"];
-        startupWMClass = "twitter";
-      })
-      (pkgs.runCommand "twitter-launcher" {} ''
-        install -Dm755 ${./twitter.sh} $out/bin/twitter
-        patchShebangs $out/bin/twitter
-        install -Dm644 ${./twitter.svg} $out/share/icons/hicolor/scalable/apps/twitter.svg
-      '')
-    ];
-  };
 in {
   imports = [
     inputs.noctalia.nixosModules.default
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
     inputs.luciole.nixosModules.default
-    ./yubikey.nix
+    ./modules/1password/default.nix
+    ./modules/gmail/default.nix
+    ./modules/linear/default.nix
+    ./modules/twitter/default.nix
+    ./modules/voxtype/default.nix
+    ./modules/yubikey.nix
   ];
 
   # Binary caches for the flake inputs. The noctalia cache carries noctalia,
@@ -312,7 +190,6 @@ in {
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs;
     [
-      (writeTextDir "share/icons/hicolor/scalable/apps/1password-symbolic.svg" (builtins.readFile ./1password-symbolic.svg))
       adwaita-icon-theme
       age
       air
@@ -334,7 +211,6 @@ in {
       ghostty
       git
       git-lfs
-      gmail
       glow
       gmp
       gnumake
@@ -357,7 +233,6 @@ in {
       jujutsu
       keymapp
       kitty
-      linear
       mako
       mise
       neovim
@@ -386,7 +261,6 @@ in {
       taplo
       telegram-desktop
       tmux
-      twitter
       vim
       wget
       wl-clipboard
@@ -395,7 +269,6 @@ in {
       unzip
       usbutils
       v4l-utils
-      voxtype-vulkan
       xz
       yaml-language-server
       zellij
@@ -428,11 +301,6 @@ in {
   ];
 
   programs = {
-    _1password.enable = true;
-    _1password-gui = {
-      enable = true;
-      polkitPolicyOwners = [mainUser];
-    };
     noctalia = {
       enable = true;
       package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -505,8 +373,6 @@ in {
     };
   };
 
-  environment.etc."voxtype/config.toml".source = voxtypeConfig;
-
   systemd.user.services.gufo-qwen4 = lib.mkIf isStrixHalo {
     description = "gufo Qwen4 LLM server";
     unitConfig.ConditionPathExists = "%h/.local/share/gufo/models/qwen4-35b-a3b-ud-q4_k_xl-loom/model.json";
@@ -520,34 +386,6 @@ in {
       ExecStart = "%h/.bin/serve-gufo-model --host 127.0.0.1 --port 8080";
       Restart = "on-failure";
       RestartSec = 10;
-    };
-  };
-
-  system.userActivationScripts.voxtype.text = ''
-    if ${pkgs.systemd}/bin/systemctl --user is-active --quiet graphical-session.target; then
-      ${pkgs.systemd}/bin/systemctl --user start --no-block voxtype.service
-    fi
-  '';
-
-  systemd.user.services.voxtype = {
-    description = "Voxtype local dictation";
-    wantedBy = ["graphical-session.target"];
-    partOf = ["graphical-session.target"];
-    after = ["graphical-session.target" "pipewire.socket"];
-    wants = ["pipewire.socket"];
-    restartTriggers = [voxtypeConfig];
-    unitConfig.ConditionUser = "!root";
-    path = [pkgs.voxtype-vulkan pkgs.quickshell];
-    environment = {
-      RUST_LOG = "warn,voxtype::daemon=error,voxtype::transcribe::whisper=error";
-      VOXTYPE_CONFIG = "/etc/voxtype/config.toml";
-      VOXTYPE_OSD_FRONTEND = "quickshell";
-      VOXTYPE_OSD_QML_PATH = "${pkgs.voxtype-vulkan.src}/quickshell";
-    };
-    serviceConfig = {
-      ExecStart = "${lib.getExe pkgs.voxtype-vulkan} --config /etc/voxtype/config.toml daemon";
-      Restart = "on-failure";
-      RestartSec = 2;
     };
   };
 

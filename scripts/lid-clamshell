@@ -8,7 +8,7 @@ set -euo pipefail
 # open:  restore the internal panel.
 #
 # Wired to umbriel's [events] lid_close / lid_open hooks. The suspend decision
-# itself lives in nixos/gz302ea.nix (lid-suspend.service).
+# itself lives in nixos/hosts/baobao/default.nix (lid-suspend.service).
 
 internal=eDP-1
 

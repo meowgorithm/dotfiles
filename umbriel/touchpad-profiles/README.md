@@ -12,7 +12,7 @@ detachable touchpad, running NixOS + Umbriel + Noctalia.
   Precision Touchpad: true multitouch (5 contacts), not mouse emulation. The
   separate "Mouse" node is the inactive BIOS-mode emulation interface.
 - libinput: tagged `ID_INPUT_TOUCHPAD=1`; the hwdb override in
-  `nixos/gz302ea.nix` marks it `internal` so disable-while-typing pairs it with
+  `nixos/hosts/baobao/default.nix` marks it `internal` so disable-while-typing pairs it with
   the keyboard (USB devices default to external).
 - Surface: 125.2 x 69.4 mm, logical range 3929 x 2181, ~31.4 units/mm
   (~800 dpi). Clickpad: single physical button, clickfinger only.

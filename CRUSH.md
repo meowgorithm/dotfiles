@@ -151,7 +151,7 @@ See the README's local dictation section for Voxtype controls and diagnostics.
 
 ### Lid suspend on baobao (ROG Flow Z13)
 
-`nixos/gz302ea.nix` is imported only by baobao. The ACPI lid-close event starts
+`nixos/hosts/baobao/default.nix` is imported only by baobao. The ACPI lid-close event starts
 `lid-suspend.service` on demand. Do not make it wanted by `acpid.service`:
 that suspended the machine about five seconds into boot without a lid event.
 

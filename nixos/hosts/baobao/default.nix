@@ -1,3 +1,4 @@
+# Baobao: ASUS ROG Flow Z13 (GZ302EA) Strix Halo tablet.
 {...}: {
   services.asusd.enable = true;
 
