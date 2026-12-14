@@ -22,7 +22,7 @@ position = "bottom"
 thickness = 38
 start = ["launcher", "wallpaper", "workspaces", "cpu", "gpu", "ram", "network", "network_rx", "network_tx"]
 center = ["christian/chinese-clock:clock"]
-end = ["media", "christian/media-idle:icon", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
+end = ["media", "christian/media-idle:icon", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "christian/gufo-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "session"]
 
 [widget.cpu]
 visualization = "none"

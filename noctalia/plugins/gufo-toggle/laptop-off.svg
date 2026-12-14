@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#858392" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="local-inference-laptop-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff" stroke="none"/>
+    <path d="M2 2l16 16" stroke="#000" stroke-width="5"/>
+  </mask>
+  <g mask="url(#local-inference-laptop-off-gap)">
+    <rect x="4" y="4" width="16" height="12" rx="2"/>
+    <path d="M2 20h20"/>
+    <path d="M11 8Q11.96 9.79 13.75 10.75Q11.96 11.71 11 13.5Q10.04 11.71 8.25 10.75Q10.04 9.79 11 8Z" fill="#858392" stroke-width="1"/>
+    <path d="M15 6.25Q15.5 7 16.25 7.5Q15.5 8 15 8.75Q14.5 8 13.75 7.5Q14.5 7 15 6.25Z" fill="#858392" stroke-width="1"/>
+  </g>
+  <path d="M3 3l14.5 14.5"/>
+</svg>

@@ -5,7 +5,7 @@ set -euo pipefail
 models_dir="${GUFO_MODELS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gufo/models}"
 installed="$models_dir/installed.json"
 
-for cmd in gufo gum jq; do
+for cmd in gufo jq; do
 	if ! command -v "$cmd" &>/dev/null; then
 		echo "error: $cmd not found" >&2
 		exit 1
@@ -17,34 +17,45 @@ if [[ ! -f "$installed" ]]; then
 	exit 1
 fi
 
-choices="$(
-	jq -r '.models[] | [.id, ([.components[].role] | join(", ")), .extension] | @tsv' "$installed" |
-		awk -F '\t' '
-			{
-				if ($3 == "loom") line = sprintf("%s  ·  loom kernels (AMD)", $1)
-				else line = sprintf("%s  ·  %s", $1, $2)
-				if ($3 == "loom" && $1 ~ /qwen4/) loom = loom line "\n"
-				else if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
-				else other = other line "\n"
-			}
-			END { printf "%s%s%s", loom, qwen4, other }
-		'
-)"
+model="${GUFO_MODEL:-}"
+if [[ -z "$model" ]]; then
+	if ! command -v gum &>/dev/null; then
+		echo "error: gum not found" >&2
+		exit 1
+	fi
 
-if [[ -z "$choices" ]]; then
-	echo "error: no installed models to serve" >&2
+	choices="$(
+		jq -r '.models[] | [.id, ([.components[].role] | join(", ")), .extension] | @tsv' "$installed" |
+			awk -F '\t' '
+				{
+					if ($3 == "loom") line = sprintf("%s  ·  loom kernels (AMD)", $1)
+					else line = sprintf("%s  ·  %s", $1, $2)
+					if ($3 == "loom" && $1 ~ /qwen4/) loom = loom line "\n"
+					else if ($1 ~ /^qwen4/) qwen4 = qwen4 line "\n"
+					else other = other line "\n"
+				}
+				END { printf "%s%s%s", loom, qwen4, other }
+			'
+	)"
+
+	if [[ -z "$choices" ]]; then
+		echo "error: no installed models to serve" >&2
+		exit 1
+	fi
+
+	if ! choice="$(
+		printf '%s' "$choices" |
+			gum choose --header="Which gufo model to serve?" --height=15
+	)"; then
+		exit 0
+	fi
+	[[ -n "$choice" ]] || exit 0
+
+	model="${choice%%[[:space:]]*}"
+elif ! jq -e --arg id "$model" 'any(.models[]; .id == $id)' "$installed" &>/dev/null; then
+	echo "error: model not installed: $model" >&2
 	exit 1
 fi
-
-if ! choice="$(
-	printf '%s' "$choices" |
-		gum choose --header="Which gufo model to serve?" --height=15
-)"; then
-	exit 0
-fi
-[[ -n "$choice" ]] || exit 0
-
-model="${choice%%[[:space:]]*}"
 
 serve_args=(--model "$model")
 

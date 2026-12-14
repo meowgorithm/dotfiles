@@ -507,6 +507,22 @@ in {
 
   environment.etc."voxtype/config.toml".source = voxtypeConfig;
 
+  systemd.user.services.gufo-qwen4 = lib.mkIf isStrixHalo {
+    description = "gufo Qwen4 LLM server";
+    unitConfig.ConditionPathExists = "%h/.local/share/gufo/models/qwen4-35b-a3b-ud-q4_k_xl-loom/model.json";
+    path = [
+      inputs.gufo.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.bash
+      pkgs.jq
+    ];
+    environment.GUFO_MODEL = "qwen4-35b-a3b-ud-q4_k_xl-loom";
+    serviceConfig = {
+      ExecStart = "%h/.bin/serve-gufo-model --host 127.0.0.1 --port 8080";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+  };
+
   system.userActivationScripts.voxtype.text = ''
     if ${pkgs.systemd}/bin/systemctl --user is-active --quiet graphical-session.target; then
       ${pkgs.systemd}/bin/systemctl --user start --no-block voxtype.service

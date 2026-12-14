@@ -1,0 +1,12 @@
+id = "christian/gufo-toggle"
+name = "gufo Qwen4 Toggle"
+version = "1.0.0"
+plugin_api = 52
+author = "christian"
+icon = "cpu"
+description = "Start and stop the gufo Qwen4 user service"
+dependencies = ["systemctl"]
+
+[[widget]]
+id = "toggle"
+entry = "widget.luau"
