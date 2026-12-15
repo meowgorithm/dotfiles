@@ -188,7 +188,7 @@ if [[ $OP == "update" ]]; then
     # Install/upgrade nix-profile packages. An empty profile (fresh machine,
     # or Nix newly installed) has nothing to upgrade, so install first.
     echo "Updating nix-profile packages..."
-    if nix profile list 2>/dev/null | grep -q .; then
+    if grep -q . < <(nix profile list 2>/dev/null); then
         nix profile upgrade --all || nix profile install ./nix-profile
     else
         nix profile install ./nix-profile
@@ -203,14 +203,10 @@ link "bash/bash_funcs" "$XDG_DATA_HOME/meowgorithm/bash_funcs"
 link "pantera/env.asc" "$XDG_DATA_HOME/meowgorithm/env.asc"
 link "pantera/shell/meow-load.bash" "$XDG_DATA_HOME/meowgorithm/meow-load.bash"
 
-# Mise-en-Place
-link "mise" "$XDG_CONFIG_HOME/mise"
-
 # Git
 link "git/config" "$XDG_CONFIG_HOME/git/config"
 link "git/ignore" "$XDG_CONFIG_HOME/git/ignore"
 
-link "readline/inputrc" "$HOME/.inputrc"
 link "nixpkgs/config.nix" "$XDG_CONFIG_HOME/nixpkgs/config.nix"
 link "ssh/config" "$HOME/.ssh/config"
 
