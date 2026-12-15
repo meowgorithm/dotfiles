@@ -77,6 +77,22 @@ in {
   services.upower.enable = true;
   services.gvfs.enable = true;
 
+  # Cap battery charge at 80% to extend cell lifespan. The EC exposes
+  # charge_control_end_threshold through the asus battery driver, but
+  # asus_nb_wmi has no module parameter for it, so set it at boot.
+  # Machines without a battery (desktops) have no BAT* device, so this
+  # is a no-op there.
+  systemd.services.battery-charge-limit = {
+    description = "Cap battery charge at 80%";
+    wantedBy = ["multi-user.target"];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      for threshold in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
+        [ -e "$threshold" ] && echo 80 > "$threshold"
+      done
+    '';
+  };
+
   programs.luciole.enable = true;
 
   # Set your time zone.
