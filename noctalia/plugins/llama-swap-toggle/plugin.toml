@@ -4,8 +4,8 @@ version = "1.0.0"
 plugin_api = 52
 author = "christian"
 icon = "cpu"
-description = "Show and toggle the llama-swap user service"
-dependencies = ["systemctl"]
+description = "Show model status and toggle the llama-swap user service"
+dependencies = ["systemctl", "curl", "jq"]
 
 [[widget]]
 id = "toggle"
