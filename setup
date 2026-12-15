@@ -224,6 +224,7 @@ else
     link "gnupg/scdaemon.conf" "$HOME/.gnupg/scdaemon.conf"
 fi
 link "rio/config.toml" "$XDG_CONFIG_HOME/rio/config.toml"
+link "agents" "$XDG_CONFIG_HOME/agents"
 link "crush" "$XDG_CONFIG_HOME/crush"
 link "pantera/skills" "$XDG_DATA_HOME/meowgorithm/skills"
 link "vim" "$XDG_CONFIG_HOME/vim"

@@ -5,6 +5,7 @@ option attribution-trailer-style none
 option attribution-generated-with false
 option skill-path ./skills
 option skill-path "$XDG_DATA_HOME/meowgorithm/skills"
+option global-context-path "$XDG_CONFIG_HOME/agents/AGENTS.md"
 
 mcp add github --type http \
     --url "https://api.githubcopilot.com/mcp/" \
