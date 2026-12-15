@@ -17,6 +17,7 @@ in {
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
     inputs.luciole.nixosModules.default
+    inputs.xremap.nixosModules.default
     ./modules/1password/default.nix
     ./modules/gmail/default.nix
     ./modules/linear/default.nix
@@ -72,6 +73,27 @@ in {
   hardware.keyboard.zsa.enable = true;
 
   hardware.opentabletdriver.enable = true;
+
+  services.xremap = {
+    enable = true;
+    serviceMode = "user";
+    userName = mainUser;
+    withWlroots = true;
+    watch = true;
+    config.keymap = [
+      {
+        name = "Emacs-style navigation and kill (Right Control)";
+        application.only = ["firefox" "google-chrome" "chatgpt" "com.anthropic.Claude" "md.obsidian.Obsidian" "grok-bot"];
+        remap = {
+          "Ctrl_R-a" = "Home";
+          "Ctrl_R-e" = "End";
+          "Ctrl_R-k" = ["Shift-End" "Delete"];
+          "Ctrl_R-u" = ["Shift-Home" "Delete"];
+        };
+      }
+    ];
+  };
+  systemd.user.services.xremap.unitConfig.ConditionUser = mainUser;
 
   services.tuned.enable = true;
   services.upower.enable = true;
