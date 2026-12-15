@@ -50,6 +50,10 @@
       type_delay_ms = 0;
       auto_submit = false;
       wait_for_modifier_release = false;
+      post_process = {
+        command = "${pkgs.gnused}/bin/sed 's/\\bcrush[[:space:]]\\+rc\\b/crushrc/gI'";
+        trim = false;
+      };
       notification = {
         on_recording_start = false;
         on_recording_stop = false;
