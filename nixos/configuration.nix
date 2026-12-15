@@ -114,16 +114,28 @@ in {
         application.only = [
           "chatgpt"
           "com.anthropic.Claude"
+          "discord"
           "firefox"
           "google-chrome"
           "grok-bot"
           "md.obsidian.Obsidian"
+          "slack"
         ];
         remap = {
           "Ctrl_R-a" = "Home";
+          "Ctrl_R-b" = "Left";
+          "Ctrl_R-d" = "Delete";
           "Ctrl_R-e" = "End";
+          "Ctrl_R-f" = "Right";
+          "Ctrl_R-h" = "Backspace";
           "Ctrl_R-k" = ["Shift-End" "Delete"];
+          "Ctrl_R-n" = "Down";
+          "Ctrl_R-p" = "Up";
           "Ctrl_R-u" = ["Shift-Home" "Delete"];
+          "Ctrl_R-Alt_R-b" = "Ctrl-Left";
+          "Ctrl_R-Alt_R-d" = "Ctrl-Delete";
+          "Ctrl_R-Alt_R-f" = "Ctrl-Right";
+          "Ctrl_R-Alt_R-h" = "Ctrl-Backspace";
         };
       }
     ];
