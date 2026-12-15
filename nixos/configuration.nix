@@ -74,16 +74,51 @@ in {
 
   hardware.opentabletdriver.enable = true;
 
+  # Key remapping.
   services.xremap = {
     enable = true;
     serviceMode = "user";
     userName = mainUser;
     withWlroots = true;
     watch = true;
+    config.virtual_modifiers = ["CapsLock"];
+    config.modmap = [
+      {
+        name = "Caps Lock tap Escape, hold virtual modifier";
+        remap.CapsLock = {
+          alone = "BTN_TRIGGER_HAPPY1";
+          held = "CapsLock";
+          free_hold = true;
+        };
+      }
+    ];
     config.keymap = [
+      # Releasing caps lock becomes escape.
+      {
+        name = "Emit Caps Lock for XKB Escape";
+        remap.BTN_TRIGGER_HAPPY1 = "CapsLock";
+      }
+      # Caps + hjkl maps to the arrow keys.
+      {
+        name = "Caps Lock arrow keys";
+        remap = {
+          "CapsLock-h" = "Left";
+          "CapsLock-j" = "Down";
+          "CapsLock-k" = "Up";
+          "CapsLock-l" = "Right";
+        };
+      }
+      # Emacs key mapping for certain programs, right ctrl key only.
       {
         name = "Emacs-style navigation and kill (Right Control)";
-        application.only = ["firefox" "google-chrome" "chatgpt" "com.anthropic.Claude" "md.obsidian.Obsidian" "grok-bot"];
+        application.only = [
+          "chatgpt"
+          "com.anthropic.Claude"
+          "firefox"
+          "google-chrome"
+          "grok-bot"
+          "md.obsidian.Obsidian"
+        ];
         remap = {
           "Ctrl_R-a" = "Home";
           "Ctrl_R-e" = "End";
