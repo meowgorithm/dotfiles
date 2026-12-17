@@ -11,6 +11,15 @@
 
   networking.networkmanager.unmanaged = [ "interface-name:wlp10s0" ];
 
+  # Keep the Logitech BRIO (046d:085e) and Shure MV7 (14ed:1012) from
+  # autosuspending on the ASMedia xHCI controller. The BRIO produces stale
+  # transfer events and can wedge the controller (HC died), taking the camera
+  # offline until the controller is rebound.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="085e", ATTR{power/autosuspend}="-1", ATTR{power/control}="on"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="14ed", ATTR{idProduct}=="1012", ATTR{power/autosuspend}="-1", ATTR{power/control}="on"
+  '';
+
   systemd.services.mt7927-bt-rescan = {
     description = "Re-enumerate MT7927 Bluetooth after the Wi-Fi driver initializes CONNINFRA";
     wantedBy = [ "multi-user.target" ];
