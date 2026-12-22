@@ -4,7 +4,7 @@ dir="$HOME/.config/nix"
 file="$dir/nix.conf"
 
 mkdir -p "$dir"
-cat << EOF > "$file"
-experimental-features = nix-command flakes
-EOF
-
+touch "$file"
+if ! grep -qE '^[[:space:]]*experimental-features[[:space:]]*=' "$file"; then
+    echo "experimental-features = nix-command flakes" >> "$file"
+fi
