@@ -256,6 +256,11 @@ else
     link "ghostty/linux" "$XDG_CONFIG_HOME/ghostty/os"
 fi
 
+# Voxtype (NixOS generates its config in nixos/modules/voxtype).
+if [[ $os = "darwin" ]]; then
+    link "voxtype/config.toml" "$XDG_CONFIG_HOME/voxtype/config.toml"
+fi
+
 # Fourmolu.
 link "fourmolu/fourmolu.yaml" "$XDG_CONFIG_HOME/fourmolu.yaml"
 
@@ -360,6 +365,7 @@ scripts=(
 )
 if [[ $os == "darwin" ]]; then
     scripts+=("fix-docker-desktop")
+    scripts+=("install-voxtype")
     scripts+=("restart-wacom")
 fi
 case "$os" in

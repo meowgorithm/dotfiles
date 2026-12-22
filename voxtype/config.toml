@@ -1,0 +1,56 @@
+engine = "whisper"
+state_file = "auto"
+
+[hotkey]
+enabled = true
+key = "FN"
+modifiers = []
+mode = "push_to_talk"
+cancel_key = "ESC"
+
+[audio]
+device = "default"
+sample_rate = 16000
+max_duration_secs = 60
+
+[audio.feedback]
+enabled = true
+theme = "subtle"
+volume = 0.2
+
+[vad]
+enabled = true
+backend = "energy"
+
+[whisper]
+mode = "local"
+model = "large-v3-turbo"
+language = "en"
+translate = false
+on_demand_loading = false
+gpu_isolation = false
+context_window_optimization = false
+
+[text]
+smart_auto_submit = false
+
+[text.replacements]
+"offing" = "authing"
+
+[output]
+mode = "type"
+fallback_to_clipboard = true
+restore_clipboard = true
+type_delay_ms = 0
+auto_submit = false
+wait_for_modifier_release = false
+
+[output.post_process]
+command = "/usr/bin/perl -pe 's/\\bcrush\\s+rc\\b/crushrc/gi'"
+trim = false
+
+[output.notification]
+on_recording_start = false
+on_recording_stop = false
+on_transcription = false
+on_no_speech = true

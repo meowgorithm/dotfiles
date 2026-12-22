@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $(uname -s) != "Darwin" ]]; then
+	echo "error: install-voxtype only runs on macOS" >&2
+	exit 1
+fi
+
+if command -v voxtype &>/dev/null ||
+	[[ -x "$HOME/.local/bin/voxtype" ]] ||
+	(command -v brew &>/dev/null && brew list --cask voxtype &>/dev/null); then
+	echo "Voxtype is already installed."
+	exit 0
+fi
+
+if ! command -v gh &>/dev/null; then
+	echo "Error: gh is required to download Voxtype." >&2
+	exit 1
+fi
+
+repo="peteonrails/voxtype"
+install_dir="$HOME/.local/bin"
+model="large-v3-turbo"
+
+tag="$(gh release view --repo "$repo" --json tagName --jq .tagName)"
+version="${tag#v}"
+asset="voxtype-${version}-macos-universal"
+
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "${tmp_dir:-}"' EXIT
+
+echo "Downloading $asset from ${repo}@${tag}..."
+gh release download "$tag" --repo "$repo" --pattern "$asset" --dir "$tmp_dir"
+
+mkdir -p "$install_dir"
+install -m 755 "$tmp_dir/$asset" "$install_dir/voxtype"
+xattr -dr com.apple.quarantine "$install_dir/voxtype" 2>/dev/null || true
+
+echo "Downloading the $model model..."
+"$install_dir/voxtype" setup --download --model "$model" --no-post-install
+
+# Voxtype.app runs the daemon and the menu bar helper together at login.
+echo "Installing Voxtype.app (daemon + menu bar) and Login Item..."
+"$install_dir/voxtype" setup app-bundle
+
+echo "Done. Hold fn to record, release to type, and press Escape to cancel."

@@ -44,6 +44,16 @@ journalctl --user -u voxtype.service -b
 The journal names the physical GPU at startup. After the first transcription,
 it should show `using Vulkan0 backend` (or the selected Vulkan device index).
 
+## Local dictation on macOS
+
+Run `install-voxtype` to install the latest release, download Whisper Large V3
+Turbo, and add `Voxtype.app` to Login Items. `./setup link` symlinks the shared
+configuration from `voxtype/config.toml`.
+
+Hold **fn** to record, release to type, and press **Escape** to cancel. Grant
+Accessibility, Input Monitoring, and Microphone access when macOS prompts.
+Logs live in `~/Library/Logs/voxtype`.
+
 ## Figma on NixOS
 
 Launch **Figma** from the Noctalia launcher and sign in; authentication persists
