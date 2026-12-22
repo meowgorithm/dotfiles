@@ -405,3 +405,26 @@ if [[ -n "${fontDir:-}" ]]; then
         printf "%s Fonts\n" "$UNLINKED"
     fi
 fi
+
+# Cachix: for native Nix builds on macOS in private cachix stores.
+if [[ $os == "darwin" && $OP != "remove" && -f "$SCRIPT_DIR/pantera/cachix" ]]; then
+    while read -r cache; do
+        [[ -z $cache || $cache == \#* ]] && continue
+        if grep -q "$cache.cachix.org" /etc/nix/nix.conf 2>/dev/null; then
+            printf "%s Cachix $cache already configured\n" "$SKIP"
+            continue
+        fi
+        if [[ -z "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            # shellcheck disable=SC1091
+            source "$SCRIPT_DIR/pantera/shell/meow-load.bash"
+            meow-load &>/dev/null || true
+        fi
+        if command -v cachix &>/dev/null && [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
+            printf %s "$CACHIX_AUTH_TOKEN" | cachix authtoken --stdin
+            CACHIX_AUTH_TOKEN="$CACHIX_AUTH_TOKEN" sudo --preserve-env=CACHIX_AUTH_TOKEN "$(command -v cachix)" use "$cache"
+            printf "%s Cachix $cache\n" "$LINKED"
+        else
+            printf "%s Cachix $cache (cachix or its token is missing)\n" "$SKIP"
+        fi
+    done <"$SCRIPT_DIR/pantera/cachix"
+fi

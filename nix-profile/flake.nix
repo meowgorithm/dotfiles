@@ -17,6 +17,7 @@
         paths = with pkgs;
           [
             alejandra
+            cachix
             nil
             sqlc
             tree-sitter
