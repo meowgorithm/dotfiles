@@ -122,12 +122,24 @@ function nixPrompt() {
     esac
 }
 
+function systemArch() {
+    case "$(uname -m)" in
+    x86_64) printf 'amd64' ;;
+    aarch64) printf 'arm64' ;;
+    *) uname -m ;;
+    esac
+}
+
+system_platform="$(uname -s | tr '[:upper:]' '[:lower:]')/$(systemArch)"
+system_cores="$(num_cores)"
+
 red='\[\e[0;31m\]'
 yellow='\[\e[0;33m\]'
 cyan='\[\e[0;36m\]'
 violet='\[\e[38;5;63m\]'
 no_color='\[\e[0m\]'
 indigo='\[\e[38;2;90;86;224m\]'
+brightBlack='\[\e[0;90m\]'
 
 function prompt_func() {
     nix=$(nixPrompt)
@@ -137,7 +149,7 @@ function prompt_func() {
     if [[ -n $DEMO_PROMPT ]]; then
         PS1="$indigo>$no_color "
     else
-        PS1="$indigo$dimensions $cyan\h:$red\w $cyan\u$yellow$git_branch$violet$nix $red\$ $no_color"
+        PS1="$indigo$dimensions $brightBlack$system_platform:$system_cores $cyan\h:$red\w $cyan\u$yellow$git_branch$violet$nix\n$red\$ $no_color"
     fi
 }
 
