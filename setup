@@ -414,20 +414,22 @@ fi
 
 # Cachix: for native Nix builds on macOS in private cachix stores.
 if [[ $os == "darwin" && $OP != "remove" && -f "$SCRIPT_DIR/pantera/cachix" ]]; then
+    # Make $USER a Nix trusted user so cachix use writes per-user config without sudo.
+    if ! grep -qE "^[[:space:]]*trusted-users[[:space:]]*=.*[[:space:]]$USER([[:space:]]|$)" /etc/nix/nix.conf 2>/dev/null; then
+        echo "trusted-users = root $USER" | sudo tee -a /etc/nix/nix.conf >/dev/null
+        sudo launchctl kickstart -k system/org.nixos.nix-daemon
+        printf "%s Nix trusted user $USER\n" "$LINKED"
+    fi
+    mkdir -p "$HOME/.config/nix"
     while read -r cache; do
         [[ -z $cache || $cache == \#* ]] && continue
-        if grep -q "$cache.cachix.org" /etc/nix/nix.conf 2>/dev/null; then
+        if grep -q "$cache.cachix.org" "$HOME/.config/nix/nix.conf" 2>/dev/null; then
             printf "%s Cachix $cache already configured\n" "$SKIP"
             continue
         fi
-        if [[ -z "${CACHIX_AUTH_TOKEN:-}" ]]; then
-            # shellcheck disable=SC1091
-            source "$SCRIPT_DIR/pantera/shell/meow-load.bash"
-            meow-load &>/dev/null || true
-        fi
         if command -v cachix &>/dev/null && [[ -n "${CACHIX_AUTH_TOKEN:-}" ]]; then
             printf %s "$CACHIX_AUTH_TOKEN" | cachix authtoken --stdin
-            CACHIX_AUTH_TOKEN="$CACHIX_AUTH_TOKEN" sudo --preserve-env=CACHIX_AUTH_TOKEN "$(command -v cachix)" use "$cache"
+            cachix use "$cache"
             printf "%s Cachix $cache\n" "$LINKED"
         else
             printf "%s Cachix $cache (cachix or its token is missing)\n" "$SKIP"
