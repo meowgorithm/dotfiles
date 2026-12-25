@@ -284,6 +284,7 @@ in {
       brightnessctl
       chatgpt
       clang
+      claude-code
       curl
       delve
       direnv
@@ -425,7 +426,7 @@ in {
 
     openssh = {
       enable = true;
-      passwordAuthentication = false;
+      settings.PasswordAuthentication = false;
     };
 
     avahi = {
