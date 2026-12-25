@@ -157,7 +157,9 @@ in {
     serviceConfig.Type = "oneshot";
     script = ''
       for threshold in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
-        [ -e "$threshold" ] && echo 80 > "$threshold"
+        if [ -e "$threshold" ]; then
+          echo 80 > "$threshold"
+        fi
       done
     '';
   };
@@ -331,7 +333,16 @@ in {
       pkg-config
       prettier
       psmisc
-      python3
+      (python3.overrideAttrs (old: {
+        passthru = (old.passthru or {}) // {
+          doc = python3.doc.overrideAttrs (doc: {
+            postPatch = (doc.postPatch or "") + ''
+              substituteInPlace Doc/conf.py \
+                --replace-fail 'html_search_scorer = "tools/static/search_scorer.js"' 'html_search_scorer = "Doc/tools/static/search_scorer.js"'
+            '';
+          });
+        };
+      }))
       rio
       ripgrep
       rtk
