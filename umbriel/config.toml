@@ -83,12 +83,15 @@ lid_open = "$HOME/.bin/lid-clamshell open"
 
 [output.DP-1]
 scale = 1.25                                    # Logical size is mode size divided by scale
+min_workspaces = 9                              # Dynamic floor; keeps positions 1-9 available
 
 [output.DP-3]
 scale = 1.25                                    # Logical size is mode size divided by scale
+min_workspaces = 9
 
 [output.eDP-1]
 scale = 1.6                                     # Logical size is mode size divided by scale
+min_workspaces = 9
 # enabled = true                                # False removes the output but preserves its state
 # mode = "2560x1440@144"                        # WIDTHxHEIGHT or WIDTHxHEIGHT@HZ
 # position = [0, 0]                             # Logical top-left; omit for automatic placement
@@ -103,6 +106,7 @@ scale = 1.6                                     # Logical size is mode size divi
 
 [output."Apple Computer Inc StudioDisplay 0x62EF6660"]
 scale = 1.6
+min_workspaces = 9
 
 # Replace the count with ["WEB", "CHAT", "MEDIA"] for named static workspaces,
 # or with "dynamic" to state the dynamic default explicitly. A dynamic output
