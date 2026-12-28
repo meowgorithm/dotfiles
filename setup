@@ -241,11 +241,14 @@ link "nvim/colors" "$XDG_CONFIG_HOME/nvim/colors"
 link "nvim/autoload" "$XDG_CONFIG_HOME/nvim/autoload"
 
 # Kitty.
+link "kitty/dark-theme.auto.conf" "$XDG_CONFIG_HOME/kitty/dark-theme.auto.conf"
+link "kitty/light-theme.auto.conf" "$XDG_CONFIG_HOME/kitty/light-theme.auto.conf"
 link "kitty/kitty.conf" "$XDG_CONFIG_HOME/kitty/kitty.conf"
 if [[ $os = "darwin" ]]; then
     link "kitty/darwin.conf" "$XDG_CONFIG_HOME/kitty/os.conf"
 else
     link "kitty/linux.conf" "$XDG_CONFIG_HOME/kitty/os.conf"
+    link "kitty/theme-fonts.py" "$XDG_CONFIG_HOME/kitty/theme-fonts.py"
 fi
 
 # Ghostty
