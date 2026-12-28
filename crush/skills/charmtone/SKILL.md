@@ -5,15 +5,17 @@ description: Use charmtone colors via the `charmtone` CLI or Go API (`charm.land
 
 # CharmTone
 
-Use CharmTone colors via the CLI or Go API. The complete palette is listed
-below — refer to it directly rather than guessing hex values.
+Use the [upstream v0.2.0 palette](https://github.com/charmbracelet/tone/releases)
+(November 2026) below for exact hex values. It adds Tahini, Tandoor, and Bisque
+(spectrum); Mojito and Dew (additions); Guava and Sakura (deletions); and Pinxy
+and Minty (secondaries). Soda changed from `#FBFBFB` to `#F1F0F5`.
 
 ## CLI
 
-The `charmtone` CLI renders the full palette and generates color variables.
+The `charmtone` CLI renders a terminal guide and exports color variables.
 
 ```bash
-# Show full palette in terminal (with color blocks)
+# Show the terminal guide (with color blocks)
 charmtone
 
 # Generate CSS custom properties
@@ -26,18 +28,20 @@ charmtone scss > colors.scss
 
 # Generate Vim let variables
 charmtone vim > charmtone.vim
-# Output: let cherry = '#FF388B' | let charple = '#6B50FF' | ...
+# Output: one declaration per line, e.g. let cherry = '#FF388B'
 ```
 
-The CLI is ideal for generating static color files or quickly looking up hex
-values. It does not accept color name arguments — it always outputs the full
-palette.
+Exports include every color in the CLI's bundled palette. The published v0.2.0
+CLI still bundles `charm.land/tone` v0.1.0: it exports 70 colors and prints the
+old Soda hex. Check `charmtone css` for 79 declarations and Soda `#F1F0F5`
+before relying on an export. If it uses the old palette, look up hex values
+below or generate full exports from `tone.Keys()` in Go.
 
 ## Go API
 
 Repository: `github.com/charmbracelet/tone`
 
-Install: `go get charm.land/tone`
+Install: `go get charm.land/tone@v0.2.0`
 
 Import: `charm.land/tone`
 
@@ -70,7 +74,7 @@ tone.Chili.IsSpectrum()   // true
 ```
 
 See [references/go-api.md](references/go-api.md) for full method signatures
-and grouping details.
+and hex lookup.
 
 ## Complete Color Palette
 
