@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798424208,
-        "narHash": "sha256-kT5yKB1Z1sBFFyFDzb0c6pXuUak6SimrlblkbXOtC+A=",
+        "lastModified": 1798501126,
+        "narHash": "sha256-7e7wsqSBpYfl8p6JYt0sGxFvG0Ci8ip7Boi6kX4HLfk=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "a4c9369bd4f3fffe3fd29101593dcace48400c49",
+        "rev": "92a89ca1957a2812a4f297dca32b48558780b2ff",
         "type": "github"
       },
       "original": {
@@ -143,11 +143,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798469565,
-        "narHash": "sha256-ACrd7kpQkoI3DZR4YIFB+xMuW2Y0f5I0jWRPkKc8N1s=",
+        "lastModified": 1798492292,
+        "narHash": "sha256-0uy9c0C3xtzy1EbkI5HAbhJMU0Uyx6+pBZ2zpOr9UPw=",
         "owner": "gufo-org",
         "repo": "gufo",
-        "rev": "c887aed93682f3b84e4b3d00aef66142ed498e41",
+        "rev": "e474a8de7a0234e94e7c3fe5cb0c1bf86abef3d5",
         "type": "github"
       },
       "original": {
@@ -381,11 +381,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798417468,
-        "narHash": "sha256-9DFK6RxO7muyG/6LtCWwOEXcfkdoBhnDildI+GOrVK8=",
+        "lastModified": 1798497979,
+        "narHash": "sha256-9e4tXl+kh/SWL0P5Ps9yxjgCQZPC452PIZ/8f9iYUaU=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "658c3dde622848d3c6e0fe5f059bb731941031bc",
+        "rev": "7fc97e58fce1a50053a8491d0a1b242ff2027e44",
         "type": "github"
       },
       "original": {
