@@ -96,6 +96,7 @@ alpha = 0.55
 focused_color = "#BFBCC8"
 occupied_color = "#858392"
 empty_color = "#605F6B"
+hide_when_empty = true
 
 [lockscreen]
 # Empty submit feeds pam_u2f, so unlocking is a key touch instead of typing.
