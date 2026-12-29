@@ -20,7 +20,7 @@ path = "/home/christian/.config/noctalia/pepper.png"
 [bar.default]
 position = "bottom"
 thickness = 38
-start = ["launcher", "wallpaper", "workspaces", "cpu", "gpu", "ram", "network", "network_rx", "network_tx"]
+start = ["launcher", "wallpaper", "workspaces", "cpu", "gpu", "ram", "disk", "network", "network_rx", "network_tx"]
 center = []
 end = ["media", "christian/media-idle:icon", "tray", "notifications", "clipboard", "christian/tailscale-toggle:toggle", "christian/llama-swap-toggle:toggle", "bluetooth", "volume", "microphone", "brightness", "battery", "theme_toggle", "christian/dnd-toggle:toggle", "control-center", "clock", "session"]
 
@@ -41,6 +41,12 @@ stat = "ram_pct"
 visualization = "none"
 custom_image = "~/.config/noctalia/ram.svg"
 custom_image_colorize = true
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+visualization = "none"
 
 [widget.network_rx]
 glyph = "arrow-down"
